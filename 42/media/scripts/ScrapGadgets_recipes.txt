@@ -30,10 +30,11 @@ module ScrapGadgets
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,
         category = Electrical,
         xpAward = Electricity:10,
+        OnTest = ScrapGadgets.isOldComputer,
         inputs
         {
             item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
-            item 1 [Base.Mov_DesktopComputer] mode:destroy,
+            item 1 [Base.Mov_DesktopComputer;Base.Moveable] mode:destroy,
         }
         outputs
         {
@@ -50,10 +51,11 @@ module ScrapGadgets
         Tags = AnySurfaceCraft;CanBeDoneFromFloor,
         category = Electrical,
         xpAward = Electricity:15,
+        OnTest = ScrapGadgets.isOldArcade,
         inputs
         {
             item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
-            item 1 [Base.Mov_ArcadeMachine1;Base.Mov_ArcadeMachine2] mode:destroy,
+            item 1 [Base.Mov_ArcadeMachine1;Base.Mov_ArcadeMachine2;Base.Moveable] mode:destroy,
         }
         outputs
         {

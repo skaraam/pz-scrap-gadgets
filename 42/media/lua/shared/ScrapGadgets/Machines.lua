@@ -98,4 +98,15 @@ function SG.spill(item, square)
     return #all
 end
 
+-- Furniture that is picked up in the world is always the script item Base.Moveable. Its type is the name of its picture, also after loading a save.
+-- The game asks this for every item that a recipe could use, so the screwdriver and the items named in the recipe are fine.
+local function isPicture(item, sheet, first, last)
+    if item:getScriptItem():getFullName() ~= "Base.Moveable" then return true end
+    local picture = item:getType()
+    local number = string.sub(picture, 1, #sheet) == sheet and tonumber(string.sub(picture, #sheet + 1)) or -1
+    return number >= first and number <= last
+end
+function SG.isOldComputer(item) return isPicture(item, "appliances_com_01_", 72, 75) end
+function SG.isOldArcade(item) return isPicture(item, "recreational_01_", 16, 23) end
+
 return SG
