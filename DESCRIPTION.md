@@ -1,4 +1,4 @@
-# Scrap Gadgets: Drones, Turrets and Haulers
+# Scrap Gadgets: Drones, Turrets, and Haulers
 
 ## Highlights
 
