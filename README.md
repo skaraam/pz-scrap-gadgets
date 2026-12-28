@@ -4,7 +4,7 @@
 
 A mod for Project Zomboid Build 42 that adds eight improvised machines: haulers, scouts, turrets, a scooter and a rolling bomb.
 
-This page is for developers. For players: [Description](DESCRIPTION.md) and [Changelog](CHANGELOG.md).
+This page is for developers. For players: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865025172), [Description](DESCRIPTION.md) and [Changelog](CHANGELOG.md).
 
 ## Run it from source
 
