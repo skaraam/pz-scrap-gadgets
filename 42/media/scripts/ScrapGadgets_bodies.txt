@@ -1,0 +1,167 @@
+module Base
+{
+    mannequin ScrapGadgetsMaleBody01
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody01,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody01a
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody01a,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody02
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody02,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody02a
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody02a,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody03
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody03,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody03a
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody03a,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody04
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody04,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody04a
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody04a,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody05
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody05,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsMaleBody05a
+    {
+        female = false,
+        model = MaleBody,
+        texture = MaleBody05a,
+        animSet = mannequin,
+        animState = male,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsFemaleBody01
+    {
+        female = true,
+        model = FemaleBody,
+        texture = FemaleBody01,
+        animSet = mannequin,
+        animState = female,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsFemaleBody02
+    {
+        female = true,
+        model = FemaleBody,
+        texture = FemaleBody02,
+        animSet = mannequin,
+        animState = female,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsFemaleBody03
+    {
+        female = true,
+        model = FemaleBody,
+        texture = FemaleBody03,
+        animSet = mannequin,
+        animState = female,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsFemaleBody04
+    {
+        female = true,
+        model = FemaleBody,
+        texture = FemaleBody04,
+        animSet = mannequin,
+        animState = female,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+
+    mannequin ScrapGadgetsFemaleBody05
+    {
+        female = true,
+        model = FemaleBody,
+        texture = FemaleBody05,
+        animSet = mannequin,
+        animState = female,
+        pose = ScrapGadgetsStand,
+        outfit = none,
+    }
+}

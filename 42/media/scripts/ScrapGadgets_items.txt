@@ -1,0 +1,826 @@
+module ScrapGadgets
+{
+    imports { Base }
+
+    item Cassie
+    {
+        DisplayCategory = Electronics,
+        Weight = 20,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Valo
+    {
+        DisplayCategory = Electronics,
+        Weight = 7,
+        Icon = ScrapGadgets_Valo,
+        WorldStaticModel = ScrapGadgets.Valo,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Envoyager
+    {
+        DisplayCategory = Electronics,
+        Weight = 10,
+        Icon = ScrapGadgets_Envoyager,
+        WorldStaticModel = ScrapGadgets.Envoyager,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Strider
+    {
+        DisplayCategory = Electronics,
+        Weight = 14,
+        Icon = ScrapGadgets_Strider,
+        WorldStaticModel = ScrapGadgets.Strider,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Pawn
+    {
+        DisplayCategory = Electronics,
+        Weight = 4,
+        Icon = ScrapGadgets_Pawn,
+        WorldStaticModel = ScrapGadgets.Pawn,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Peashooter
+    {
+        DisplayCategory = Electronics,
+        Weight = 12,
+        Icon = ScrapGadgets_Peashooter,
+        WorldStaticModel = ScrapGadgets.Peashooter,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Bastard
+    {
+        DisplayCategory = Electronics,
+        Weight = 28,
+        Icon = ScrapGadgets_Bastard,
+        WorldStaticModel = ScrapGadgets.Bastard,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Abby
+    {
+        DisplayCategory = Electronics,
+        Weight = 17,
+        Icon = ScrapGadgets_Abby,
+        WorldStaticModel = ScrapGadgets.Abby,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 0,
+    }
+
+    item Storage5
+    {
+        DisplayCategory = Hidden,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 5,
+    }
+
+    item Storage10
+    {
+        DisplayCategory = Hidden,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 10,
+    }
+
+    item Storage15
+    {
+        DisplayCategory = Hidden,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 15,
+    }
+
+    item Storage20
+    {
+        DisplayCategory = Hidden,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 20,
+    }
+
+    item Storage50
+    {
+        DisplayCategory = Hidden,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Cassie,
+        ItemType = base:container,
+        WeightReduction = 0,
+        OpenSound = OpenMetalToolbox,
+        CloseSound = CloseMetalToolbox,
+        PutInSound = StoreItemMetalToolbox,
+        Capacity = 50,
+    }
+
+    item Display
+    {
+        DisplayCategory = Hidden,
+        ItemType = base:normal,
+        Weight = 0.01,
+        Icon = ScrapGadgets_Cassie,
+        WorldStaticModel = ScrapGadgets.Rotor,
+    }
+
+    item ComputerChip
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = ScrapGadgets_ComputerChip,
+        WorldStaticModel = ScrapGadgets.ComputerChip,
+    }
+
+    item CopperCoil
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.4,
+        Icon = ScrapGadgets_CopperCoil,
+        WorldStaticModel = ScrapGadgets.CopperCoil,
+    }
+
+    item Magnet
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = ScrapGadgets_Magnet,
+        WorldStaticModel = ScrapGadgets.Magnet,
+    }
+
+    item ElectricMotor
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = ScrapGadgets_ElectricMotor,
+        WorldStaticModel = ScrapGadgets.ElectricMotor,
+    }
+
+    item ScrapEngine
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 5,
+        Icon = ScrapGadgets_ScrapEngine,
+        WorldStaticModel = ScrapGadgets.ScrapEngine,
+    }
+
+    item HybridDrive
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 8,
+        Icon = ScrapGadgets_HybridDrive,
+        WorldStaticModel = ScrapGadgets.HybridDrive,
+    }
+
+    item PowerCell
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1.5,
+        Icon = ScrapGadgets_PowerCell,
+        WorldStaticModel = ScrapGadgets.PowerCell,
+    }
+
+    item SolarCell
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = ScrapGadgets_SolarCell,
+        WorldStaticModel = ScrapGadgets.SolarCell,
+    }
+
+    item SolarPanel
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 4,
+        Icon = ScrapGadgets_SolarPanel,
+        WorldStaticModel = ScrapGadgets.SolarPanel,
+    }
+
+    item BasicBoard
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = ScrapGadgets_BasicBoard,
+        WorldStaticModel = ScrapGadgets.BasicBoard,
+    }
+
+    item SmartBoard
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = ScrapGadgets_SmartBoard,
+        WorldStaticModel = ScrapGadgets.SmartBoard,
+    }
+
+    item RadioLink
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.5,
+        Icon = ScrapGadgets_RadioLink,
+        WorldStaticModel = ScrapGadgets.RadioLink,
+    }
+
+    item SensorEye
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 0.6,
+        Icon = ScrapGadgets_SensorEye,
+        WorldStaticModel = ScrapGadgets.SensorEye,
+    }
+
+    item RotorSet
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 3,
+        Icon = ScrapGadgets_RotorSet,
+        WorldStaticModel = ScrapGadgets.RotorSet,
+    }
+
+    item CapacitorBank
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1.2,
+        Icon = ScrapGadgets_CapacitorBank,
+        WorldStaticModel = ScrapGadgets.CapacitorBank,
+    }
+
+    item ControlDeck
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 1,
+        Icon = ScrapGadgets_ControlDeck,
+        WorldStaticModel = ScrapGadgets.ControlDeck,
+    }
+
+    item ScrapBullets
+    {
+        DisplayCategory = Ammo,
+        ItemType = base:normal,
+        Weight = 0.02,
+        Icon = ScrapGadgets_ScrapBullets,
+        WorldStaticModel = ScrapGadgets.ScrapBullets,
+    }
+
+    item RailgunKit
+    {
+        DisplayCategory = Electronics,
+        ItemType = base:normal,
+        Weight = 4,
+        Icon = ScrapGadgets_RailgunKit,
+        WorldStaticModel = ScrapGadgets.RailgunKit,
+    }
+
+    item ScrapMag1
+    {
+        DisplayCategory = RecipeResource,
+        Weight = 0.5,
+        Icon = ScrapGadgets_ScrapMag1,
+        WorldStaticModel = ScrapGadgets.ScrapMag1,
+        ItemType = base:literature,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = ScrapGadgetsSalvageChips;ScrapGadgetsSalvageComputer;ScrapGadgetsSalvageArcade;ScrapGadgetsSalvageMagnets;ScrapGadgetsSalvageMotor;ScrapGadgetsMakeCopperCoil;ScrapGadgetsMakeElectricMotor;ScrapGadgetsMakeScrapEngine;ScrapGadgetsMakePowerCell;ScrapGadgetsMakePowerCellsFromCarBattery;ScrapGadgetsMakeHybridDrive;ScrapGadgetsMakeBasicBoard;ScrapGadgetsMakeSmartBoard;ScrapGadgetsMakeRadioLink;ScrapGadgetsMakeControlDeck;ScrapGadgetsMakePawn,
+        StaticModel = Magazine,
+        Tags = base:magazine,
+    }
+
+    item ScrapMag2
+    {
+        DisplayCategory = RecipeResource,
+        Weight = 0.5,
+        Icon = ScrapGadgets_ScrapMag2,
+        WorldStaticModel = ScrapGadgets.ScrapMag2,
+        ItemType = base:literature,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = ScrapGadgetsMakeSensorEye;ScrapGadgetsMakeScrapBullets;ScrapGadgetsMakeScrapBulletsFromScrap;ScrapGadgetsMakePeashooter;ScrapGadgetsMakeCapacitorBank;ScrapGadgetsMakeRailgunKit,
+        StaticModel = Magazine,
+        Tags = base:magazine,
+    }
+
+    item ScrapMag3
+    {
+        DisplayCategory = RecipeResource,
+        Weight = 0.5,
+        Icon = ScrapGadgets_ScrapMag3,
+        WorldStaticModel = ScrapGadgets.ScrapMag3,
+        ItemType = base:literature,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = ScrapGadgetsSalvageSolarCell;ScrapGadgetsMakeSolarCells;ScrapGadgetsMakeSolarPanel;ScrapGadgetsMakeCassie;ScrapGadgetsMakeEnvoyager;ScrapGadgetsMakeStrider,
+        StaticModel = Magazine,
+        Tags = base:magazine,
+    }
+
+    item ScrapMag4
+    {
+        DisplayCategory = RecipeResource,
+        Weight = 0.5,
+        Icon = ScrapGadgets_ScrapMag4,
+        WorldStaticModel = ScrapGadgets.ScrapMag4,
+        ItemType = base:literature,
+        BoredomChange = -20,
+        StressChange = -15,
+        LearnedRecipes = ScrapGadgetsMakeRotorSet;ScrapGadgetsMakeValo;ScrapGadgetsMakeBastard;ScrapGadgetsMakeAbby;ScrapGadgetsSplitBastard;ScrapGadgetsSplitAbby,
+        StaticModel = Magazine,
+        Tags = base:magazine,
+    }
+
+    model Cassie
+    {
+        mesh = ScrapGadgets/Cassie,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Valo
+    {
+        mesh = ScrapGadgets/Valo,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Envoyager
+    {
+        mesh = ScrapGadgets/Envoyager,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Strider
+    {
+        mesh = ScrapGadgets/Strider,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Pawn
+    {
+        mesh = ScrapGadgets/Pawn,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Peashooter
+    {
+        mesh = ScrapGadgets/Peashooter,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Bastard
+    {
+        mesh = ScrapGadgets/Bastard,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Abby
+    {
+        mesh = ScrapGadgets/Abby,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ComputerChip
+    {
+        mesh = ScrapGadgets/ComputerChip,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CopperCoil
+    {
+        mesh = ScrapGadgets/CopperCoil,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Magnet
+    {
+        mesh = ScrapGadgets/Magnet,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ElectricMotor
+    {
+        mesh = ScrapGadgets/ElectricMotor,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapEngine
+    {
+        mesh = ScrapGadgets/ScrapEngine,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model HybridDrive
+    {
+        mesh = ScrapGadgets/HybridDrive,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PowerCell
+    {
+        mesh = ScrapGadgets/PowerCell,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model SolarCell
+    {
+        mesh = ScrapGadgets/SolarCell,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model SolarPanel
+    {
+        mesh = ScrapGadgets/SolarPanel,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model BasicBoard
+    {
+        mesh = ScrapGadgets/BasicBoard,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model SmartBoard
+    {
+        mesh = ScrapGadgets/SmartBoard,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model RadioLink
+    {
+        mesh = ScrapGadgets/RadioLink,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model SensorEye
+    {
+        mesh = ScrapGadgets/SensorEye,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model RotorSet
+    {
+        mesh = ScrapGadgets/RotorSet,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CapacitorBank
+    {
+        mesh = ScrapGadgets/CapacitorBank,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ControlDeck
+    {
+        mesh = ScrapGadgets/ControlDeck,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapBullets
+    {
+        mesh = ScrapGadgets/ScrapBullets,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model RailgunKit
+    {
+        mesh = ScrapGadgets/RailgunKit,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapMag1
+    {
+        mesh = ScrapGadgets/ScrapMag1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapMag2
+    {
+        mesh = ScrapGadgets/ScrapMag2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapMag3
+    {
+        mesh = ScrapGadgets/ScrapMag3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ScrapMag4
+    {
+        mesh = ScrapGadgets/ScrapMag4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model TurretHead
+    {
+        mesh = ScrapGadgets/TurretHead,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model RailgunHead
+    {
+        mesh = ScrapGadgets/RailgunHead,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model EnvoyagerHead
+    {
+        mesh = ScrapGadgets/EnvoyagerHead,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model SolarTop
+    {
+        mesh = ScrapGadgets/SolarTop,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Rotor
+    {
+        mesh = ScrapGadgets/Rotor,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PeashooterBody
+    {
+        mesh = ScrapGadgets/PeashooterBody,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoBody
+    {
+        mesh = ScrapGadgets/ValoBody,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyBody
+    {
+        mesh = ScrapGadgets/AbbyBody,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieBody0
+    {
+        mesh = ScrapGadgets/CassieBody0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieBody1
+    {
+        mesh = ScrapGadgets/CassieBody1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieBody2
+    {
+        mesh = ScrapGadgets/CassieBody2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieBody3
+    {
+        mesh = ScrapGadgets/CassieBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model BastardBody0
+    {
+        mesh = ScrapGadgets/BastardBody0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model BastardBody1
+    {
+        mesh = ScrapGadgets/BastardBody1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model BastardBody2
+    {
+        mesh = ScrapGadgets/BastardBody2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model BastardBody3
+    {
+        mesh = ScrapGadgets/BastardBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model EnvoyagerBody0
+    {
+        mesh = ScrapGadgets/EnvoyagerBody0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model EnvoyagerBody1
+    {
+        mesh = ScrapGadgets/EnvoyagerBody1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model EnvoyagerBody2
+    {
+        mesh = ScrapGadgets/EnvoyagerBody2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model EnvoyagerBody3
+    {
+        mesh = ScrapGadgets/EnvoyagerBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderBody0
+    {
+        mesh = ScrapGadgets/StriderBody0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderBody1
+    {
+        mesh = ScrapGadgets/StriderBody1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderBody2
+    {
+        mesh = ScrapGadgets/StriderBody2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderBody3
+    {
+        mesh = ScrapGadgets/StriderBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PawnBody0
+    {
+        mesh = ScrapGadgets/PawnBody0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PawnBody1
+    {
+        mesh = ScrapGadgets/PawnBody1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PawnBody2
+    {
+        mesh = ScrapGadgets/PawnBody2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model PawnBody3
+    {
+        mesh = ScrapGadgets/PawnBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model Hidden
+    {
+        mesh = ScrapGadgets/Hidden,
+        texture = ScrapGadgets/Hidden,
+        scale = 0.62,
+    }
+}

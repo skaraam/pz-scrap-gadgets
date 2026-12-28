@@ -1,0 +1,37 @@
+VERSION = 1,
+
+option ScrapGadgets.SignalRange
+{
+    type = integer, min = 10, max = 70, default = 60,
+    page = ScrapGadgets, translation = ScrapGadgets_SignalRange,
+}
+
+option ScrapGadgets.BatteryUse
+{
+    type = integer, min = 0, max = 500, default = 100,
+    page = ScrapGadgets, translation = ScrapGadgets_BatteryUse,
+}
+
+option ScrapGadgets.GasUse
+{
+    type = integer, min = 0, max = 500, default = 100,
+    page = ScrapGadgets, translation = ScrapGadgets_GasUse,
+}
+
+option ScrapGadgets.ZombieDamage
+{
+    type = integer, min = 0, max = 500, default = 100,
+    page = ScrapGadgets, translation = ScrapGadgets_ZombieDamage,
+}
+
+option ScrapGadgets.WeaponDamage
+{
+    type = integer, min = 10, max = 500, default = 100,
+    page = ScrapGadgets, translation = ScrapGadgets_WeaponDamage,
+}
+
+option ScrapGadgets.MagazineChance
+{
+    type = integer, min = 0, max = 1000, default = 100,
+    page = ScrapGadgets, translation = ScrapGadgets_MagazineChance,
+}

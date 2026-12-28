@@ -1,0 +1,15 @@
+{
+    "Sandbox_ScrapGadgets": "Scrap Gadgets",
+    "Sandbox_ScrapGadgets_SignalRange": "Signal range",
+    "Sandbox_ScrapGadgets_SignalRange_tooltip": "How many tiles a machine can be from your body while you control it.",
+    "Sandbox_ScrapGadgets_BatteryUse": "Battery use",
+    "Sandbox_ScrapGadgets_BatteryUse_tooltip": "How fast batteries drain, in percent. 100 is normal, 0 is free.",
+    "Sandbox_ScrapGadgets_GasUse": "Gas use",
+    "Sandbox_ScrapGadgets_GasUse_tooltip": "How fast engines use gas, in percent. 100 is normal, 0 is free.",
+    "Sandbox_ScrapGadgets_ZombieDamage": "Damage to machines",
+    "Sandbox_ScrapGadgets_ZombieDamage_tooltip": "How fast zombies wreck machines, in percent. 100 is normal, 0 is never.",
+    "Sandbox_ScrapGadgets_WeaponDamage": "Damage of armed machines",
+    "Sandbox_ScrapGadgets_WeaponDamage_tooltip": "How hard armed machines hit, in percent. 100 is normal.",
+    "Sandbox_ScrapGadgets_MagazineChance": "Magazine chance",
+    "Sandbox_ScrapGadgets_MagazineChance_tooltip": "How often blueprint magazines are found, in percent. 100 is normal, 0 is never."
+}

@@ -1,0 +1,778 @@
+module ScrapGadgets
+{
+    imports { Base }
+
+    craftRecipe ScrapGadgetsSalvageChips
+    {
+        timedAction = MakingElectrical,
+        time = 80,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.VideoGame;Base.Calculator;Base.Pager;Base.CordlessPhone] mode:destroy,
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.ComputerChip,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSalvageComputer
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:10,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Mov_DesktopComputer] mode:destroy,
+        }
+        outputs
+        {
+            item 4 ScrapGadgets.ComputerChip,
+            item 2 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSalvageArcade
+    {
+        timedAction = MakingElectrical,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:15,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Mov_ArcadeMachine1;Base.Mov_ArcadeMachine2] mode:destroy,
+        }
+        outputs
+        {
+            item 6 ScrapGadgets.ComputerChip,
+            item 4 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSalvageMagnets
+    {
+        timedAction = MakingElectrical,
+        time = 80,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Speaker] mode:destroy,
+        }
+        outputs
+        {
+            item 2 ScrapGadgets.Magnet,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSalvageMotor
+    {
+        timedAction = MakingElectrical,
+        time = 120,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:6,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.BlowerFan] mode:destroy,
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.ElectricMotor,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeCopperCoil
+    {
+        timedAction = MakingElectrical,
+        time = 100,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:5,
+        SkillRequired = Electricity:1,
+        inputs
+        {
+            item 1 [Base.CopperScrap],
+            item 1 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.CopperCoil,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeElectricMotor
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:10,
+        SkillRequired = Electricity:2,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.CopperCoil],
+            item 1 [ScrapGadgets.Magnet],
+            item 1 [Base.IronScrap;Base.SteelScrap],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.ElectricMotor,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeScrapEngine
+    {
+        timedAction = Welding,
+        time = 400,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:20;MetalWelding:20,
+        SkillRequired = Mechanics:1,
+        inputs
+        {
+            item 3 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 2 [Base.EngineParts],
+            item 1 [Base.MetalPipe],
+            item 1 [Base.RubberHose],
+            item 1 [Base.SmallSheetMetal],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.ScrapEngine,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakePowerCell
+    {
+        timedAction = MakingElectrical,
+        time = 150,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:7,
+        SkillRequired = Electricity:1,
+        inputs
+        {
+            item 4 [Base.Battery] mode:destroy flags[ItemCount],
+            item 1 [Base.ElectricWire],
+            item 1 [Base.DuctTape],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.PowerCell,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakePowerCellsFromCarBattery
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:10,
+        SkillRequired = Electricity:1,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3] mode:destroy flags[ItemCount],
+            item 2 [Base.ElectricWire],
+            item 1 [Base.DuctTape],
+        }
+        outputs
+        {
+            item 2 ScrapGadgets.PowerCell,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeHybridDrive
+    {
+        timedAction = MakingElectrical,
+        time = 500,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:25,
+        SkillRequired = Electricity:3;Mechanics:1,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.ScrapEngine],
+            item 1 [ScrapGadgets.ElectricMotor],
+            item 1 [ScrapGadgets.PowerCell],
+            item 2 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.HybridDrive,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeBasicBoard
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:10,
+        SkillRequired = Electricity:2,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 2 [ScrapGadgets.ComputerChip],
+            item 2 [Base.ElectronicsScrap],
+            item 1 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.BasicBoard,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeSmartBoard
+    {
+        timedAction = MakingElectrical,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:15,
+        SkillRequired = Electricity:4,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.BasicBoard],
+            item 4 [ScrapGadgets.ComputerChip],
+            item 1 [Base.ScannerModule],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.SmartBoard,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeRadioLink
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:10,
+        SkillRequired = Electricity:2,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Receiver;Base.RadioReceiver],
+            item 1 [Base.RadioTransmitter],
+            item 1 [Base.Amplifier],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.RadioLink,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeControlDeck
+    {
+        timedAction = MakingElectrical,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:15,
+        SkillRequired = Electricity:3,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.VideoGame],
+            item 1 [Base.Receiver;Base.RadioReceiver],
+            item 1 [Base.RadioTransmitter],
+            item 2 [ScrapGadgets.ComputerChip],
+            item 1 [Base.Battery] mode:destroy flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.ControlDeck,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakePawn
+    {
+        timedAction = Welding,
+        time = 600,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:30;MetalWelding:30,
+        SkillRequired = Electricity:3;MetalWelding:1,
+        inputs
+        {
+            item 3 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 2 [Base.SmallSheetMetal],
+            item 4 [Base.TirePiece],
+            item 1 [ScrapGadgets.ScrapEngine],
+            item 1 [ScrapGadgets.BasicBoard],
+            item 1 [ScrapGadgets.RadioLink],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Pawn,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeSensorEye
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:10,
+        SkillRequired = Electricity:3,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Camera;Base.CameraExpensive],
+            item 1 [Base.MotionSensor],
+            item 1 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.SensorEye,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeScrapBullets
+    {
+        timedAction = Making,
+        time = 80,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 10 [Base.Nails;Base.Screws],
+        }
+        outputs
+        {
+            item 10 ScrapGadgets.ScrapBullets,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeScrapBulletsFromScrap
+    {
+        timedAction = Making,
+        time = 120,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:6,
+        inputs
+        {
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeLight],
+            item 1 [Base.IronScrap;Base.SteelScrap],
+        }
+        outputs
+        {
+            item 15 ScrapGadgets.ScrapBullets,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakePeashooter
+    {
+        timedAction = Welding,
+        time = 800,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:40;MetalWelding:40,
+        SkillRequired = Electricity:4;MetalWelding:3,
+        inputs
+        {
+            item 5 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 3 [Base.MetalPipe],
+            item 1 [Base.MetalBar],
+            item 1 [Base.SheetMetal],
+            item 1 [ScrapGadgets.ScrapEngine],
+            item 1 [ScrapGadgets.PowerCell],
+            item 1 [ScrapGadgets.SmartBoard],
+            item 1 [ScrapGadgets.RadioLink],
+            item 1 [ScrapGadgets.SensorEye],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Peashooter,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeCapacitorBank
+    {
+        timedAction = MakingElectrical,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:15,
+        SkillRequired = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 6 [Base.CameraDisposable],
+            item 2 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.CapacitorBank,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeRailgunKit
+    {
+        timedAction = MakingElectrical,
+        time = 500,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:25,
+        SkillRequired = Electricity:7,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 4 [ScrapGadgets.CopperCoil],
+            item 4 [ScrapGadgets.Magnet],
+            item 1 [ScrapGadgets.CapacitorBank],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.RailgunKit,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSalvageSolarCell
+    {
+        timedAction = MakingElectrical,
+        time = 60,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Calculator] mode:destroy,
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.SolarCell,
+            item 1 Base.ElectronicsScrap,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeSolarCells
+    {
+        timedAction = Welding,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:15;MetalWelding:15,
+        SkillRequired = Electricity:4,
+        inputs
+        {
+            item 2 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 [Base.CopperSheet],
+            item 1 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 4 ScrapGadgets.SolarCell,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeSolarPanel
+    {
+        timedAction = MakingElectrical,
+        time = 400,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:20,
+        SkillRequired = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 6 [ScrapGadgets.SolarCell],
+            item 1 [Base.GlassPanel],
+            item 2 [Base.AluminumScrap],
+            item 2 [Base.ElectricWire],
+            item 1 [Base.Epoxy],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.SolarPanel,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeCassie
+    {
+        timedAction = Welding,
+        time = 1200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:60;MetalWelding:60,
+        SkillRequired = Electricity:5;MetalWelding:4;Mechanics:2,
+        inputs
+        {
+            item 8 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 3 [Base.SheetMetal],
+            item 4 [Base.MetalBar],
+            item 8 [Base.TirePiece],
+            item 1 [Base.HeavyChain],
+            item 1 [ScrapGadgets.HybridDrive],
+            item 1 [ScrapGadgets.SmartBoard],
+            item 1 [ScrapGadgets.RadioLink],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Cassie,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeEnvoyager
+    {
+        timedAction = Welding,
+        time = 1000,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:50;MetalWelding:50,
+        SkillRequired = Electricity:5;MetalWelding:3;Mechanics:3,
+        inputs
+        {
+            item 5 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 3 [Base.SmallSheetMetal],
+            item 4 [Base.TirePiece],
+            item 1 [ScrapGadgets.HybridDrive],
+            item 1 [ScrapGadgets.SmartBoard],
+            item 1 [ScrapGadgets.RadioLink],
+            item 2 [ScrapGadgets.SensorEye],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Envoyager,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeStrider
+    {
+        timedAction = Welding,
+        time = 1000,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:50;MetalWelding:50,
+        SkillRequired = Electricity:4;MetalWelding:3;Mechanics:4,
+        inputs
+        {
+            item 5 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 3 [Base.MetalPipe],
+            item 1 [Base.SheetMetal],
+            item 2 [Base.TirePiece],
+            item 1 [Base.LightBulb],
+            item 1 [ScrapGadgets.HybridDrive],
+            item 1 [ScrapGadgets.BasicBoard],
+            item 1 [ScrapGadgets.RadioLink],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Strider,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeRotorSet
+    {
+        timedAction = MakingElectrical,
+        time = 300,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft,
+        category = Electrical,
+        xpAward = Electricity:15,
+        SkillRequired = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 4 [ScrapGadgets.ElectricMotor],
+            item 2 [Base.AluminumScrap],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.RotorSet,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeValo
+    {
+        timedAction = Welding,
+        time = 1200,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:60;MetalWelding:60,
+        SkillRequired = Electricity:7;MetalWelding:3,
+        inputs
+        {
+            item 4 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 4 [Base.AluminumScrap],
+            item 2 [Base.SmallSheetMetal],
+            item 1 [ScrapGadgets.HybridDrive],
+            item 1 [ScrapGadgets.RotorSet],
+            item 1 [ScrapGadgets.SmartBoard],
+            item 1 [ScrapGadgets.RadioLink],
+            item 1 [ScrapGadgets.SensorEye],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Valo,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeBastard
+    {
+        timedAction = Welding,
+        time = 800,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:40;MetalWelding:40,
+        SkillRequired = Electricity:6;MetalWelding:5,
+        OnCreate = ScrapGadgets.onRebuilt,
+        inputs
+        {
+            item 4 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.Cassie],
+            item 1 [ScrapGadgets.Peashooter],
+            item 2 [Base.ElectricWire],
+            item 1 [Base.MetalBar],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Bastard,
+        }
+    }
+
+    craftRecipe ScrapGadgetsMakeAbby
+    {
+        timedAction = Welding,
+        time = 800,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:40;MetalWelding:40,
+        SkillRequired = Electricity:8;MetalWelding:4,
+        OnCreate = ScrapGadgets.onRebuilt,
+        inputs
+        {
+            item 4 [Base.BlowTorch],
+            item 1 tags[base:weldingmask] mode:keep,
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.Valo],
+            item 1 [ScrapGadgets.Peashooter],
+            item 2 [Base.ElectricWire],
+            item 1 [Base.AluminumScrap],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Abby,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSplitBastard
+    {
+        timedAction = MakingElectrical,
+        time = 400,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:20,
+        OnCreate = ScrapGadgets.onRebuilt,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.Bastard],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Cassie,
+            item 1 ScrapGadgets.Peashooter,
+        }
+    }
+
+    craftRecipe ScrapGadgetsSplitAbby
+    {
+        timedAction = MakingElectrical,
+        time = 400,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+        category = Electrical,
+        xpAward = Electricity:20,
+        OnCreate = ScrapGadgets.onRebuilt,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:wrench] mode:keep flags[MayDegradeLight],
+            item 1 [ScrapGadgets.Abby],
+        }
+        outputs
+        {
+            item 1 ScrapGadgets.Valo,
+            item 1 ScrapGadgets.Peashooter,
+        }
+    }
+}
