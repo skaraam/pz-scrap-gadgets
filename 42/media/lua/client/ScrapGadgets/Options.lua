@@ -23,8 +23,9 @@ if not (PZAPI and PZAPI.ModOptions) then return end
 options = PZAPI.ModOptions:create("ScrapGadgets", "Scrap Gadgets")
 local level = options:addComboBox("logLevel", "IGUI_ScrapGadgets_LogLevel")
 for i, name in ipairs(SG.LEVEL_NAMES) do level:addItem(name, i == SG.logLevel) end
-options:addKeyBind("returnKey", "IGUI_ScrapGadgets_ReturnKey", Keyboard.KEY_BACK)
-options:addKeyBind("kickKey", "IGUI_ScrapGadgets_KickKey", Keyboard.KEY_K)
+-- Keys need the finished text as their name. The game looks for that text on the screen when you change a key.
+options:addKeyBind("returnKey", getText("IGUI_ScrapGadgets_ReturnKey"), Keyboard.KEY_BACK)
+options:addKeyBind("kickKey", getText("IGUI_ScrapGadgets_KickKey"), Keyboard.KEY_K)
 options:addTickBox("debugMenu", "IGUI_ScrapGadgets_TestMenu", false)
 
 local function apply()

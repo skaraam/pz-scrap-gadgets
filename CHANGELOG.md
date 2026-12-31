@@ -2,6 +2,10 @@
 
 The newest version is first.
 
+## 0.5.1 - 2026-12-31
+
+- Fixed: the keys for kick mode and for the way back to your body couldn't be changed in the options
+
 ## 0.5.0 - 2026-12-31
 
 - New: when battery and gas are empty, you kick the Strider like a real scooter. It is a little slower than running and takes half the stamina

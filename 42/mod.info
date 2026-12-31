@@ -4,5 +4,5 @@ author=skaraam
 description=Eight improvised machines built from scrap: haulers, scouts, turrets, a scooter and a rolling bomb. Control them directly or let them follow you. Single-player only for now.
 poster=poster.png
 icon=icon.png
-modversion=0.5.0
+modversion=0.5.1
 versionMin=42.23.0
