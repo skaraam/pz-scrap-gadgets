@@ -8,8 +8,15 @@ local PLUG_PER_HOUR, SOLAR_PER_HOUR = 60, 8 -- percent per hour in the game
 local AWAY_HOURS, AWAY_SUN = 72, 0.35 -- charging while nobody was there: longest time, average light
 local NOISE_MS, QUIET_RADIUS, ENGINE_RADIUS = 1000, 5, 22 -- how far zombies hear it, in tiles
 
-function SG.useBattery(unit, percent) unit.data.battery = math.max(0, unit.data.battery - percent * SG.setting("BatteryUse") / 100) end
-function SG.useGas(unit, litres) unit.data.gas = math.max(0, unit.data.gas - litres * SG.setting("GasUse") / 100) end
+-- True while the test menu is switched on. Never in multiplayer.
+function SG.testing() return SG.debugMenu == true and not isClient() end
+
+-- While testing, a machine can have something without end: "condition", "battery", "gas", "ammo" or "scrap". See DebugMenu.lua. In a normal game this is never true.
+function SG.infinite(unit, what) return unit.data.infinite ~= nil and unit.data.infinite[what] == true and SG.testing() end
+
+local function use(unit, what, amount) if not SG.infinite(unit, what) then unit.data[what] = math.max(0, unit.data[what] - amount) end end
+function SG.useBattery(unit, percent) use(unit, "battery", percent * SG.setting("BatteryUse") / 100) end
+function SG.useGas(unit, litres) use(unit, "gas", litres * SG.setting("GasUse") / 100) end
 
 local function sunlight(square)
     if not square:isOutside() then return 0 end
@@ -97,11 +104,11 @@ function SG.power(unit, seconds, busy, now)
     if not square then return end
     if getTimestampMs() >= (unit.plugCheckAt or 0) then
         unit.plugCheckAt = getTimestampMs() + 1000
-        unit.plugged = not busy and not def.gasOnly and SG.outsidePower(unit) or nil
+        unit.plugged = not busy and SG.speedNow(unit) < 0.1 and not def.gasOnly and SG.outsidePower(unit) or nil
     end
     charge(unit, square, now)
 
-    local awake = busy or data.mode ~= "Stay" or unit.controlled
+    local awake = (busy or data.mode ~= "Stay" or unit.controlled) and not unit.kicks -- while you kick, the motor is off
     if def.gasOnly then
         unit.engine = busy and data.gas > 0
     else

@@ -1,4 +1,4 @@
--- Right-click test menu. Single-player only.
+-- Right-click menus for testing: the test menu, and endless battery, ammo and so on for each machine. You switch both on together in the options. Single-player only.
 require "ScrapGadgets/Menu"
 local SG = ScrapGadgets
 
@@ -67,8 +67,41 @@ local function run(player, name, action, square)
     if type(problem) == "string" then player:Say(problem) end
 end
 
+-- Things without end, for each machine by itself. Only offered while the test menu is switched on, and only then do they work.
+local INFINITE = {
+    { what = "condition", name = "durability", fill = function(unit) unit.data.condition = 100 end },
+    { what = "battery", name = "battery", has = function(def) return not def.gasOnly end, fill = function(unit) unit.data.battery = 100 end },
+    { what = "gas", name = "fuel", fill = function(unit) unit.data.gas = unit.def.tank end },
+    { what = "ammo", name = "normal ammo", has = function(def) return def.turret ~= nil end, fill = function(unit) unit.data.lastAmmo = nil end },
+    { what = "scrap", name = "scrap ammo", has = function(def) return def.turret ~= nil end, fill = function(unit) unit.data.lastAmmo = "ScrapGadgets.ScrapBullets" end },
+}
+
+local function setInfinite(player, unit, kinds, on)
+    unit.data.infinite = unit.data.infinite or {}
+    for _, kind in ipairs(kinds) do
+        unit.data.infinite[kind.what] = on or nil
+        if on then kind.fill(unit) end
+        SG.log("INFO", "infinite", { "id", unit.id, "kind", unit.kind, "what", kind.what, "on", on })
+    end
+    SG.recount(unit)
+end
+
+function SG.addInfinite(context, player, unit)
+    local menu, kinds, all = ISContextMenu:getNew(context), {}, true
+    context:addSubMenu(context:addOption("[TEST] " .. unit.kind .. ": infinite ..."), menu)
+    for _, kind in ipairs(INFINITE) do
+        if not kind.has or kind.has(unit.def) then
+            local on = SG.infinite(unit, kind.what)
+            table.insert(kinds, kind)
+            all = all and on
+            menu:setOptionChecked(menu:addOption((on and "Disable" or "Enable") .. " infinite " .. kind.name, player, setInfinite, unit, { kind }, not on), on)
+        end
+    end
+    menu:addOption(all and "Disable all" or "Enable all", player, setInfinite, unit, kinds, not all)
+end
+
 local function onMenu(num, context, worldObjects, test)
-    if test or not SG.debugMenu or isClient() then return end
+    if test or not SG.testing() then return end
     local player = getSpecificPlayer(num)
     if not player or player:isDead() then return end
     local square = worldObjects[1] and worldObjects[1]:getSquare() or player:getCurrentSquare()

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>ScrapGadgetsKick</m_Name>
+	<m_AnimName>ScrapGadgets_Kick</m_AnimName>
+	<m_Looped>true</m_Looped>
+	<m_SpeedScale>1.00</m_SpeedScale>
+	<m_ConditionPriority>20</m_ConditionPriority>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+	<m_TrackTimeToVariable>ScrapGadgetsKickTime</m_TrackTimeToVariable>
+	<m_Scalar>ScrapGadgetsLean</m_Scalar>
+	<m_Scalar2>ScrapGadgetsPush</m_Scalar2>
+	<m_2DBlends referenceID="1">
+		<m_AnimName>ScrapGadgets_Kick</m_AnimName>
+		<m_XPos>0.00</m_XPos>
+		<m_YPos>0.00</m_YPos>
+		<m_SpeedScale>1.00</m_SpeedScale>
+	</m_2DBlends>
+	<m_2DBlends referenceID="2">
+		<m_AnimName>ScrapGadgets_KickLeft</m_AnimName>
+		<m_XPos>-1.00</m_XPos>
+		<m_YPos>0.00</m_YPos>
+		<m_SpeedScale>1.00</m_SpeedScale>
+	</m_2DBlends>
+	<m_2DBlends referenceID="3">
+		<m_AnimName>ScrapGadgets_KickRight</m_AnimName>
+		<m_XPos>1.00</m_XPos>
+		<m_YPos>0.00</m_YPos>
+		<m_SpeedScale>1.00</m_SpeedScale>
+	</m_2DBlends>
+	<m_2DBlends referenceID="4">
+		<m_AnimName>ScrapGadgets_Kick</m_AnimName>
+		<m_XPos>0.00</m_XPos>
+		<m_YPos>1.00</m_YPos>
+		<m_SpeedScale>1.00</m_SpeedScale>
+	</m_2DBlends>
+	<m_2DBlends referenceID="5">
+		<m_AnimName>ScrapGadgets_Kick</m_AnimName>
+		<m_XPos>0.00</m_XPos>
+		<m_YPos>-1.00</m_YPos>
+		<m_SpeedScale>1.00</m_SpeedScale>
+	</m_2DBlends>
+	<m_2DBlendTri>
+		<node1>1</node1>
+		<node2>4</node2>
+		<node3>2</node3>
+	</m_2DBlendTri>
+	<m_2DBlendTri>
+		<node1>1</node1>
+		<node2>3</node2>
+		<node3>4</node3>
+	</m_2DBlendTri>
+	<m_2DBlendTri>
+		<node1>1</node1>
+		<node2>5</node2>
+		<node3>3</node3>
+	</m_2DBlendTri>
+	<m_2DBlendTri>
+		<node1>1</node1>
+		<node2>2</node2>
+		<node3>5</node3>
+	</m_2DBlendTri>
+	<m_Conditions>
+		<m_Name>ScrapGadgetsRide</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions>
+		<m_Name>ScrapGadgetsPose</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>Kick</m_Value>
+	</m_Conditions>
+</animNode>

@@ -761,34 +761,6 @@ module ScrapGadgets
         scale = 0.62,
     }
 
-    model StriderBody0
-    {
-        mesh = ScrapGadgets/StriderBody0,
-        texture = ScrapGadgets/ScrapGadgets,
-        scale = 0.62,
-    }
-
-    model StriderBody1
-    {
-        mesh = ScrapGadgets/StriderBody1,
-        texture = ScrapGadgets/ScrapGadgets,
-        scale = 0.62,
-    }
-
-    model StriderBody2
-    {
-        mesh = ScrapGadgets/StriderBody2,
-        texture = ScrapGadgets/ScrapGadgets,
-        scale = 0.62,
-    }
-
-    model StriderBody3
-    {
-        mesh = ScrapGadgets/StriderBody3,
-        texture = ScrapGadgets/ScrapGadgets,
-        scale = 0.62,
-    }
-
     model PawnBody0
     {
         mesh = ScrapGadgets/PawnBody0,
@@ -813,6 +785,1245 @@ module ScrapGadgets
     model PawnBody3
     {
         mesh = ScrapGadgets/PawnBody3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm0
+    {
+        mesh = ScrapGadgets/CassieArm0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm1
+    {
+        mesh = ScrapGadgets/CassieArm1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm2
+    {
+        mesh = ScrapGadgets/CassieArm2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm3
+    {
+        mesh = ScrapGadgets/CassieArm3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm4
+    {
+        mesh = ScrapGadgets/CassieArm4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm5
+    {
+        mesh = ScrapGadgets/CassieArm5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm6
+    {
+        mesh = ScrapGadgets/CassieArm6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm7
+    {
+        mesh = ScrapGadgets/CassieArm7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm8
+    {
+        mesh = ScrapGadgets/CassieArm8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm9
+    {
+        mesh = ScrapGadgets/CassieArm9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm10
+    {
+        mesh = ScrapGadgets/CassieArm10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm11
+    {
+        mesh = ScrapGadgets/CassieArm11,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm12
+    {
+        mesh = ScrapGadgets/CassieArm12,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm13
+    {
+        mesh = ScrapGadgets/CassieArm13,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm14
+    {
+        mesh = ScrapGadgets/CassieArm14,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm15
+    {
+        mesh = ScrapGadgets/CassieArm15,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm16
+    {
+        mesh = ScrapGadgets/CassieArm16,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm17
+    {
+        mesh = ScrapGadgets/CassieArm17,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm18
+    {
+        mesh = ScrapGadgets/CassieArm18,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm19
+    {
+        mesh = ScrapGadgets/CassieArm19,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm20
+    {
+        mesh = ScrapGadgets/CassieArm20,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm21
+    {
+        mesh = ScrapGadgets/CassieArm21,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm22
+    {
+        mesh = ScrapGadgets/CassieArm22,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm23
+    {
+        mesh = ScrapGadgets/CassieArm23,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm24
+    {
+        mesh = ScrapGadgets/CassieArm24,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm25
+    {
+        mesh = ScrapGadgets/CassieArm25,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm26
+    {
+        mesh = ScrapGadgets/CassieArm26,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm27
+    {
+        mesh = ScrapGadgets/CassieArm27,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm28
+    {
+        mesh = ScrapGadgets/CassieArm28,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm29
+    {
+        mesh = ScrapGadgets/CassieArm29,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm30
+    {
+        mesh = ScrapGadgets/CassieArm30,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm31
+    {
+        mesh = ScrapGadgets/CassieArm31,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm32
+    {
+        mesh = ScrapGadgets/CassieArm32,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm33
+    {
+        mesh = ScrapGadgets/CassieArm33,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model CassieArm34
+    {
+        mesh = ScrapGadgets/CassieArm34,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm0
+    {
+        mesh = ScrapGadgets/ValoArm0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm1
+    {
+        mesh = ScrapGadgets/ValoArm1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm2
+    {
+        mesh = ScrapGadgets/ValoArm2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm3
+    {
+        mesh = ScrapGadgets/ValoArm3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm4
+    {
+        mesh = ScrapGadgets/ValoArm4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm5
+    {
+        mesh = ScrapGadgets/ValoArm5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm6
+    {
+        mesh = ScrapGadgets/ValoArm6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm7
+    {
+        mesh = ScrapGadgets/ValoArm7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm8
+    {
+        mesh = ScrapGadgets/ValoArm8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm9
+    {
+        mesh = ScrapGadgets/ValoArm9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm10
+    {
+        mesh = ScrapGadgets/ValoArm10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm11
+    {
+        mesh = ScrapGadgets/ValoArm11,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm12
+    {
+        mesh = ScrapGadgets/ValoArm12,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm13
+    {
+        mesh = ScrapGadgets/ValoArm13,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm14
+    {
+        mesh = ScrapGadgets/ValoArm14,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm15
+    {
+        mesh = ScrapGadgets/ValoArm15,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm16
+    {
+        mesh = ScrapGadgets/ValoArm16,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm17
+    {
+        mesh = ScrapGadgets/ValoArm17,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm18
+    {
+        mesh = ScrapGadgets/ValoArm18,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm19
+    {
+        mesh = ScrapGadgets/ValoArm19,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm20
+    {
+        mesh = ScrapGadgets/ValoArm20,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm21
+    {
+        mesh = ScrapGadgets/ValoArm21,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm22
+    {
+        mesh = ScrapGadgets/ValoArm22,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm23
+    {
+        mesh = ScrapGadgets/ValoArm23,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm24
+    {
+        mesh = ScrapGadgets/ValoArm24,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm25
+    {
+        mesh = ScrapGadgets/ValoArm25,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm26
+    {
+        mesh = ScrapGadgets/ValoArm26,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm27
+    {
+        mesh = ScrapGadgets/ValoArm27,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm28
+    {
+        mesh = ScrapGadgets/ValoArm28,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm29
+    {
+        mesh = ScrapGadgets/ValoArm29,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm30
+    {
+        mesh = ScrapGadgets/ValoArm30,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm31
+    {
+        mesh = ScrapGadgets/ValoArm31,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm32
+    {
+        mesh = ScrapGadgets/ValoArm32,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm33
+    {
+        mesh = ScrapGadgets/ValoArm33,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model ValoArm34
+    {
+        mesh = ScrapGadgets/ValoArm34,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip0
+    {
+        mesh = ScrapGadgets/AbbyTip0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip1
+    {
+        mesh = ScrapGadgets/AbbyTip1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip2
+    {
+        mesh = ScrapGadgets/AbbyTip2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip3
+    {
+        mesh = ScrapGadgets/AbbyTip3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip4
+    {
+        mesh = ScrapGadgets/AbbyTip4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip5
+    {
+        mesh = ScrapGadgets/AbbyTip5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip6
+    {
+        mesh = ScrapGadgets/AbbyTip6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip7
+    {
+        mesh = ScrapGadgets/AbbyTip7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip8
+    {
+        mesh = ScrapGadgets/AbbyTip8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip9
+    {
+        mesh = ScrapGadgets/AbbyTip9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip10
+    {
+        mesh = ScrapGadgets/AbbyTip10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip11
+    {
+        mesh = ScrapGadgets/AbbyTip11,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip12
+    {
+        mesh = ScrapGadgets/AbbyTip12,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip13
+    {
+        mesh = ScrapGadgets/AbbyTip13,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip14
+    {
+        mesh = ScrapGadgets/AbbyTip14,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip15
+    {
+        mesh = ScrapGadgets/AbbyTip15,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip16
+    {
+        mesh = ScrapGadgets/AbbyTip16,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip17
+    {
+        mesh = ScrapGadgets/AbbyTip17,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip18
+    {
+        mesh = ScrapGadgets/AbbyTip18,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip19
+    {
+        mesh = ScrapGadgets/AbbyTip19,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip20
+    {
+        mesh = ScrapGadgets/AbbyTip20,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip21
+    {
+        mesh = ScrapGadgets/AbbyTip21,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip22
+    {
+        mesh = ScrapGadgets/AbbyTip22,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTip23
+    {
+        mesh = ScrapGadgets/AbbyTip23,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip0
+    {
+        mesh = ScrapGadgets/AbbyRoofTip0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip1
+    {
+        mesh = ScrapGadgets/AbbyRoofTip1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip2
+    {
+        mesh = ScrapGadgets/AbbyRoofTip2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip3
+    {
+        mesh = ScrapGadgets/AbbyRoofTip3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip4
+    {
+        mesh = ScrapGadgets/AbbyRoofTip4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip5
+    {
+        mesh = ScrapGadgets/AbbyRoofTip5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip6
+    {
+        mesh = ScrapGadgets/AbbyRoofTip6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip7
+    {
+        mesh = ScrapGadgets/AbbyRoofTip7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip8
+    {
+        mesh = ScrapGadgets/AbbyRoofTip8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip9
+    {
+        mesh = ScrapGadgets/AbbyRoofTip9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip10
+    {
+        mesh = ScrapGadgets/AbbyRoofTip10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip11
+    {
+        mesh = ScrapGadgets/AbbyRoofTip11,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip12
+    {
+        mesh = ScrapGadgets/AbbyRoofTip12,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip13
+    {
+        mesh = ScrapGadgets/AbbyRoofTip13,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip14
+    {
+        mesh = ScrapGadgets/AbbyRoofTip14,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip15
+    {
+        mesh = ScrapGadgets/AbbyRoofTip15,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip16
+    {
+        mesh = ScrapGadgets/AbbyRoofTip16,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip17
+    {
+        mesh = ScrapGadgets/AbbyRoofTip17,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip18
+    {
+        mesh = ScrapGadgets/AbbyRoofTip18,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip19
+    {
+        mesh = ScrapGadgets/AbbyRoofTip19,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip20
+    {
+        mesh = ScrapGadgets/AbbyRoofTip20,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip21
+    {
+        mesh = ScrapGadgets/AbbyRoofTip21,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip22
+    {
+        mesh = ScrapGadgets/AbbyRoofTip22,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRoofTip23
+    {
+        mesh = ScrapGadgets/AbbyRoofTip23,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip0
+    {
+        mesh = ScrapGadgets/AbbyTurretTip0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip1
+    {
+        mesh = ScrapGadgets/AbbyTurretTip1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip2
+    {
+        mesh = ScrapGadgets/AbbyTurretTip2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip4
+    {
+        mesh = ScrapGadgets/AbbyTurretTip4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip5
+    {
+        mesh = ScrapGadgets/AbbyTurretTip5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyTurretTip6
+    {
+        mesh = ScrapGadgets/AbbyTurretTip6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip0
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip1
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip2
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip4
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip5
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model AbbyRailgunTip6
+    {
+        mesh = ScrapGadgets/AbbyRailgunTip6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame0
+    {
+        mesh = ScrapGadgets/StriderFrame0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame1
+    {
+        mesh = ScrapGadgets/StriderFrame1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame2
+    {
+        mesh = ScrapGadgets/StriderFrame2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame3
+    {
+        mesh = ScrapGadgets/StriderFrame3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame4
+    {
+        mesh = ScrapGadgets/StriderFrame4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame5
+    {
+        mesh = ScrapGadgets/StriderFrame5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame6
+    {
+        mesh = ScrapGadgets/StriderFrame6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame7
+    {
+        mesh = ScrapGadgets/StriderFrame7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame8
+    {
+        mesh = ScrapGadgets/StriderFrame8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame9
+    {
+        mesh = ScrapGadgets/StriderFrame9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFrame10
+    {
+        mesh = ScrapGadgets/StriderFrame10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront0
+    {
+        mesh = ScrapGadgets/StriderFront0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront1
+    {
+        mesh = ScrapGadgets/StriderFront1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront2
+    {
+        mesh = ScrapGadgets/StriderFront2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront3
+    {
+        mesh = ScrapGadgets/StriderFront3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront4
+    {
+        mesh = ScrapGadgets/StriderFront4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront5
+    {
+        mesh = ScrapGadgets/StriderFront5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront6
+    {
+        mesh = ScrapGadgets/StriderFront6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront7
+    {
+        mesh = ScrapGadgets/StriderFront7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront8
+    {
+        mesh = ScrapGadgets/StriderFront8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront9
+    {
+        mesh = ScrapGadgets/StriderFront9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderFront10
+    {
+        mesh = ScrapGadgets/StriderFront10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel0
+    {
+        mesh = ScrapGadgets/StriderWheel0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel1
+    {
+        mesh = ScrapGadgets/StriderWheel1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel2
+    {
+        mesh = ScrapGadgets/StriderWheel2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel3
+    {
+        mesh = ScrapGadgets/StriderWheel3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel4
+    {
+        mesh = ScrapGadgets/StriderWheel4,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel5
+    {
+        mesh = ScrapGadgets/StriderWheel5,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel6
+    {
+        mesh = ScrapGadgets/StriderWheel6,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel7
+    {
+        mesh = ScrapGadgets/StriderWheel7,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel8
+    {
+        mesh = ScrapGadgets/StriderWheel8,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel9
+    {
+        mesh = ScrapGadgets/StriderWheel9,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel10
+    {
+        mesh = ScrapGadgets/StriderWheel10,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel11
+    {
+        mesh = ScrapGadgets/StriderWheel11,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel12
+    {
+        mesh = ScrapGadgets/StriderWheel12,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel13
+    {
+        mesh = ScrapGadgets/StriderWheel13,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel14
+    {
+        mesh = ScrapGadgets/StriderWheel14,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel15
+    {
+        mesh = ScrapGadgets/StriderWheel15,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel16
+    {
+        mesh = ScrapGadgets/StriderWheel16,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel17
+    {
+        mesh = ScrapGadgets/StriderWheel17,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel18
+    {
+        mesh = ScrapGadgets/StriderWheel18,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderWheel19
+    {
+        mesh = ScrapGadgets/StriderWheel19,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderRoof0
+    {
+        mesh = ScrapGadgets/StriderRoof0,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderRoof1
+    {
+        mesh = ScrapGadgets/StriderRoof1,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderRoof2
+    {
+        mesh = ScrapGadgets/StriderRoof2,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderRoof3
+    {
+        mesh = ScrapGadgets/StriderRoof3,
+        texture = ScrapGadgets/ScrapGadgets,
+        scale = 0.62,
+    }
+
+    model StriderRoof4
+    {
+        mesh = ScrapGadgets/StriderRoof4,
         texture = ScrapGadgets/ScrapGadgets,
         scale = 0.62,
     }

@@ -1,12 +1,14 @@
 -- How machines move: they speed up, slow down and turn smoothly, hover, and keep out of each other's way.
 require "ScrapGadgets/Path"
+require "ScrapGadgets/Power"
 local SG = ScrapGadgets
 
 local TURN, AIM_TURN = 220, 300 -- fastest turning in degrees per second: the machine, and its turret or camera
 local SOFT = 7 -- how early turning slows down before it is done
 local GROUND_GRIP, AIR_GRIP = 5, 2.2 -- how quickly speed changes: times the top speed, per second
 local FACING = 65 -- a ground machine turns first when it is off by more than this
-local HOVER, TALL, LIFT_PER_SECOND = 0.5, 0.92, 0.7 -- heights in floors
+local HOVER, TALL, LOW, LIFT_PER_SECOND = 0.5, 0.92, 0.205, 0.7 -- heights in floors. LOW is how far its hands reach down, and still too high for zombies.
+local SINK_MS = 300
 local PUSH, PUSH_SPEED = 0.9, 1.4
 
 local function clamp(value, low, high) return math.max(low, math.min(high, value)) end
@@ -65,12 +67,24 @@ function SG.coast(unit, seconds)
     if unit.spin ~= 0 then SG.turn(unit, unit.heading, seconds) end
 end
 
+local function onSomething(unit) -- water, furniture or a car: nowhere to land
+    local square = SG.tile(unit.x, unit.y, unit.z)
+    return square ~= nil and (square:isWaterSquare() or square:isSolidTrans() or square:isVehicleIntersecting())
+end
+
+-- Goes down until its hands reach the ground, for as long as this is called. Returns true when it is there, or can't get lower.
+function SG.sink(unit)
+    if onSomething(unit) then return true end
+    unit.sinkUntil = getTimestampMs() + SINK_MS
+    return unit.lift < LOW + 0.03
+end
+
 -- Flying machines go up when they are in use, and higher over a tall fence.
 function SG.hover(unit, up, seconds)
     if not unit.def.flies then return end
-    local square = SG.tile(unit.x, unit.y, unit.z)
-    if square and SG.hasPower(unit) and (square:isWaterSquare() or square:isSolidTrans() or square:isVehicleIntersecting()) then up = true end -- nowhere to land
-    local wanted = up and (getTimestampMs() < (unit.climbUntil or 0) and TALL or HOVER) or 0
+    if SG.hasPower(unit) and onSomething(unit) then up = true end
+    local now = getTimestampMs()
+    local wanted = up and (now < (unit.climbUntil or 0) and TALL or now < (unit.sinkUntil or 0) and LOW or HOVER) or 0
     local off = wanted - unit.lift
     local step = clamp(off * 4, -LIFT_PER_SECOND, LIFT_PER_SECOND) * seconds
     if math.abs(off) < 0.004 or math.abs(step) >= math.abs(off) then unit.lift = wanted else unit.lift = unit.lift + step end
@@ -113,10 +127,38 @@ function SG.spread(player, unit, seconds)
     return SG.move(unit, sumX / far * step, sumY / far * step) > 0
 end
 
--- What only the eye sees: turning wheels and rotors, and time for hovering.
+-- A gun that flies is knocked back by its own shot: it jumps back with its nose up, then leans forward to get back to its place, and settles.
+-- That takes battery and time. strength = 1 for a normal pistol round. Returns how much longer it has to wait for the next shot, in milliseconds.
+function SG.recoil(unit, strength)
+    local def = unit.def.recoil
+    if not def then return 0 end
+    strength = math.min(strength, 2)
+    SG.useBattery(unit, def.battery * strength)
+    local jolt = unit.jolt or { back = 0, backSpeed = 0, tip = 0, tipSpeed = 0 }
+    jolt.way, jolt.backSpeed, jolt.tipSpeed = unit.aim, jolt.backSpeed + def.push * strength, jolt.tipSpeed + def.tip * strength
+    unit.jolt = jolt
+    return def.wait
+end
+
+local SWING, BACK_BRAKE, TIP_BRAKE = 8, 7.2, 4.8 -- how fast it swings around its place, and how soon that calms down
+local function steady(unit, seconds)
+    local jolt = unit.jolt
+    if not jolt then return end
+    while seconds > 0 do
+        local step = math.min(seconds, 0.02)
+        seconds = seconds - step
+        jolt.backSpeed = jolt.backSpeed - (SWING * SWING * jolt.back + BACK_BRAKE * jolt.backSpeed) * step
+        jolt.tipSpeed = jolt.tipSpeed - (SWING * SWING * jolt.tip + TIP_BRAKE * jolt.tipSpeed) * step
+        jolt.back, jolt.tip = jolt.back + jolt.backSpeed * step, jolt.tip + jolt.tipSpeed * step
+    end
+    if math.abs(jolt.back) + math.abs(jolt.backSpeed) < 0.01 and math.abs(jolt.tip) + math.abs(jolt.tipSpeed) < 0.5 then unit.jolt = nil end
+end
+
+-- What only the eye sees: turning wheels and rotors, a jolt from a shot, and time for hovering.
 function SG.animate(unit, seconds)
     unit.clock = unit.clock + seconds
     if not unit.def.flies then return end
+    steady(unit, seconds)
     local wanted = (unit.lift > 0.02 or unit.controlled) and 1 or 0
     unit.rotorSpeed = unit.rotorSpeed + clamp(wanted - unit.rotorSpeed, -0.6 * seconds, 1.5 * seconds)
     unit.rotor = (unit.rotor + 1500 * unit.rotorSpeed * seconds) % 360

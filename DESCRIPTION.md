@@ -9,11 +9,13 @@
 - Aim turrets by hand, much like your own gun
 - Ride a scooter, or roll a bomb into a horde
 
+**New here?** The [Scrap Gadgets wiki](https://github.com/skaraam/pz-scrap-gadgets/wiki) explains how to find the blueprints, build each machine and use it.
+
 ## Description
 
 ### The machines
 
-- **Strider**: a standing scooter that you ride
+- **Strider**: a standing scooter that you ride. Without power you kick it, quietly
 - **Cassie**: a slow hauler on wheels for heavy loads
 - **Valo**: a flying hauler for small loads
 - **Envoyager**: a fast scout that shows you the zombies it sees
@@ -24,10 +26,10 @@
 
 ### How it works
 
-- Right-click a machine for its menu. Depending on the machine it can follow you, stay, or act by itself: haul things, scout ahead, or shoot what comes for you
+- Right-click a machine for its menu. Depending on the machine it can follow you, stay, or act by itself: haul things, scout ahead, or shoot what comes for you. Turrets can also attack every zombie around you
 - With a **Control Deck**, you steer any machine from far away. Watch your body: it can still be attacked
 - Machines run on a battery and a gas engine. The engine is loud. Solar roofs and a railgun can be added
-- Zombies can wreck machines. Repair them with scrap metal and electronics scrap
+- Zombies can wreck machines. Repair them with Scrap Metal and Scrap Electronics
 - Machines are storage: ammo, bombs and cargo are normal items inside them
 
 ### How to build them
@@ -41,6 +43,7 @@
 
 - Sandbox settings: signal range, battery and gas use, damage to machines, weapon damage, and how often magazines are found
 - Backspace brings you back to your body. You can change the key in Options, Mods
+- Works with a controller
 - Single-player only for now
 - Needs Project Zomboid 42.23.0 or newer
 

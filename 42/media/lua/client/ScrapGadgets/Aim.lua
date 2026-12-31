@@ -3,6 +3,7 @@
 -- The game's own aiming needs a gun in your hands, so this is a copy of the feeling, not the same code.
 require "ScrapGadgets/Weapons"
 require "ScrapGadgets/Overlay"
+require "ScrapGadgets/Pad"
 local SG = ScrapGadgets
 
 local STEADY_SECONDS = 1.1 -- from a wild aim to a calm one
@@ -10,6 +11,7 @@ local MOVE_SPREAD, TURN_SPREAD, SHOT_SPREAD = 0.45, 0.5, 0.3 -- how much moving,
 local PICK_MS, EMPTY_MS = 60, 400
 local CLOSEST, PICTURE = 5, 16 -- pixels: crosshair lines at a sure hit, and the size of the pictures. The same as in the game.
 local GOOD = 50 -- a chance to hit, in percent, that gets the good color
+local CHEST = 0.495 -- floors above the ground, where the crosshair of a controller is
 local MENU_MS = 220 -- a shorter right click still opens the menu
 
 local aims = {} -- by player number, only while aiming
@@ -21,16 +23,17 @@ function SG.endAim(num)
     if ISWorldObjectContextMenu then ISWorldObjectContextMenu.disableWorldMenu = false end
 end
 
--- Where the turret aims: at the zombie under the mouse, or else where the mouse points.
+-- Where the turret aims: at the zombie under the mouse or closest to where the stick points, or else at that place itself.
 function SG.aimPoint(num, x, y)
     local aim = aims[num]
+    if aim then aim.padX, aim.padY = x, y end
     local zombie = aim and aim.on and aim.pointed
     if not zombie or zombie:isDead() then return x, y end
     return zombie:getX(), zombie:getY()
 end
 
--- One moment of a turret that you control. x, y = where it aims in the world. Returns true when it shot.
-function SG.aimTurret(player, unit, x, y, held, trigger, seconds)
+-- One moment of a turret that you control. x, y = where it aims in the world. pad = with a controller. Returns true when it shot.
+function SG.aimTurret(player, unit, x, y, held, trigger, seconds, pad)
     local num, now = player:getPlayerNum(), getTimestampMs()
     local aim = aims[num]
     if not held then
@@ -45,13 +48,14 @@ function SG.aimTurret(player, unit, x, y, held, trigger, seconds)
         aim = { on = true, startedAt = now, spread = 1, unit = unit }
         aims[num] = aim
     end
-    ISWorldObjectContextMenu.disableWorldMenu = now - aim.startedAt > MENU_MS
+    ISWorldObjectContextMenu.disableWorldMenu = not pad and now - aim.startedAt > MENU_MS
 
     local top = SG.speedOf(unit)
     local floor = (top > 0 and math.min(1, SG.speedNow(unit) / top) * MOVE_SPREAD or 0) + math.min(1, math.abs(unit.aimSpin) / 200) * TURN_SPREAD
     if aim.spread > floor then aim.spread = math.max(floor, aim.spread - seconds / STEADY_SECONDS) else aim.spread = math.min(floor, aim.spread + seconds * 4) end
     if now >= (aim.pickAt or 0) then
-        aim.pickAt, aim.pointed = now + PICK_MS, SG.zombieUnder(num, unit)
+        aim.pickAt = now + PICK_MS
+        if pad then aim.pointed = SG.zombieToward(unit, aim.padX or x, aim.padY or y) else aim.pointed = SG.zombieUnder(num, unit) end
         aim.target = aim.pointed or SG.targetOn(unit, x, y) -- pointing beside one still hits what the shot passes
     end
     local target = aim.target
@@ -63,7 +67,8 @@ function SG.aimTurret(player, unit, x, y, held, trigger, seconds)
         target:setOutlineHighlight(num, true)
         target:setOutlineHighlightCol(num, good and getCore():getGoodHighlitedColor() or getCore():getBadHighlitedColor())
     end
-    if not getCore():getOptionShowCursorWhileAiming() then Mouse.setCursorVisible(false) end -- the game shows it again by itself
+    aim.at = pad and { x = target and target:getX() or x, y = target and target:getY() or y, z = math.floor(unit.z) + CHEST } or nil -- the mouse shows it by itself
+    if not pad and not getCore():getOptionShowCursorWhileAiming() then Mouse.setCursorVisible(false) end -- the game shows it again by itself
 
     if not trigger then
         aim.told = nil
@@ -93,7 +98,9 @@ function SG.drawAim(overlay)
         if aim.on and aim.chance and not isGamePaused() then
             local core = getCore()
             local size = PICTURE * (core:getOptionReticleCameraZoom() and 1 / core:getZoom(num) or 1)
-            local x, y = getMouseX() - size / 2, getMouseY() - size / 2
+            local x, y = getMouseX(), getMouseY()
+            if aim.at then x, y = isoToScreenX(num, aim.at.x, aim.at.y, aim.at.z), isoToScreenY(num, aim.at.x, aim.at.y, aim.at.z) end
+            x, y = x - size / 2, y - size / 2
             local widest = getPlayerScreenWidth(num) * core:getOptionMaxCrosshairOffset() / 100
             local wanted = CLOSEST + (widest - CLOSEST) * (1 - aim.chance / 100)
             aim.gap = aim.gap and aim.gap + (wanted - aim.gap) * 0.1 or wanted

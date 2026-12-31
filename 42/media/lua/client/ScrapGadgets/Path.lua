@@ -5,7 +5,12 @@ local SG = ScrapGadgets
 local MAX_TILES = 700 -- looked at per search
 local STEP = 0.35 -- longest single move, so nothing jumps over a wall
 local CLEAR_LIFT, CLIMB_MS = 0.85, 1500 -- how high a flying machine must be to get over a tall fence
+local HANDY_DOOR_MS = 1200 -- with hands it takes a moment until the door moves
 local DOOR_MS, BAD_DOOR_MS, DOOR_BEHIND, DOOR_FREE = 400, 30000, 1.6, 1.3
+
+local OPEN = "open" -- an open window or door that a flying machine can go through
+local THROUGH_LOW, THROUGH_HIGH = 0.4, 0.62 -- how high it flies through one
+local THROUGH_REACH, MIDDLE = 6, 0.25
 
 local function isDoor(what) return what ~= nil and what ~= "tall" end
 
@@ -31,10 +36,13 @@ function SG.useDoor(unit, door)
     return worked
 end
 
-local function openOnTheWay(unit, door, from)
+local function openOnTheWay(unit, door, from, to)
     if getTimestampMs() < (unit.doorAt or 0) then return end
-    unit.doorAt = getTimestampMs() + DOOR_MS
-    if SG.useDoor(unit, door) then unit.openedDoor = { door = door, x = from:getX() + 0.5, y = from:getY() + 0.5, z = from:getZ() } end
+    unit.doorAt = getTimestampMs() + (unit.def.hands and HANDY_DOOR_MS or DOOR_MS)
+    SG.reachFor(unit, (from:getX() + to:getX() + 1) / 2, (from:getY() + to:getY() + 1) / 2, false, function()
+        if door:IsOpen() then return end -- somebody else was faster
+        if SG.useDoor(unit, door) then unit.openedDoor = { door = door, x = from:getX() + 0.5, y = from:getY() + 0.5, z = from:getZ() } end
+    end)
 end
 
 -- It closes a door that it opened by itself, once nobody stands in it.
@@ -51,10 +59,32 @@ function SG.closeBehind(player, unit)
     if open.door:getSquare() and open.door:IsOpen() then SG.useDoor(unit, open.door) end
 end
 
--- Flying: over low fences, and over everything that stands between two tiles without a roof, such as tall fences, gates and garden walls.
+-- The window or door between two neighbor tiles, for a machine that flies: "open", or what keeps it out, or nil when there is none. Then also "Window" or "Door".
+local function opening(from, to)
+    local door = from:getDoorTo(to)
+    if door then return door:isBarricaded() and "Barricaded" or door:IsOpen() and OPEN or "IsClosed", "Door" end
+    local edge = from:getHoppableTo(to) -- a low fence, or the frame of a window, also when the glass is shut
+    if not edge or edge:isHoppable() then return nil end
+    local window = from:getWindowTo(to)
+    if window and not window:IsOpen() and not window:isDestroyed() then return "IsClosed", "Window" end
+    local frame = window or instanceof(edge, "BarricadeAble") and edge or nil
+    if frame and frame:isBarricaded() then return "Barricaded", "Window" end
+    local curtain = frame and frame:HasCurtains()
+    return curtain and not curtain:IsOpen() and "CurtainsClosed" or OPEN, "Window"
+end
+
+-- Flying: over low fences, over everything that stands between two tiles without a roof, such as tall fences, gates and garden walls,
+-- and through open windows and doors.
 local function flyOver(from, to)
-    if not from:isBlockedTo(to) or from:isHoppableTo(to) then return true end
-    if from:isOutside() and to:isOutside() then return true, "tall" end
+    local outside = from:isOutside() and to:isOutside()
+    if not outside then
+        local state = opening(from, to)
+        if state then return state == OPEN, state == OPEN and OPEN or nil end
+    end
+    if not from:isBlockedTo(to) then return true end
+    local edge = from:getHoppableTo(to)
+    if edge and edge:isHoppable() then return true end
+    if outside then return true, "tall" end
     return false
 end
 
@@ -68,6 +98,7 @@ local function canCross(from, to, unit)
         local door = doorFor(from, to, unit)
         return door ~= nil, door
     end
+    if from:isHoppableTo(to) and not from:getDoorTo(to) then return false end -- an open window: nothing that rolls climbs through it
     return not from:testPathFindAdjacent(nil, to:getX() - from:getX(), to:getY() - from:getY(), 0)
 end
 
@@ -107,9 +138,13 @@ local function landing(unit, nx, ny)
         if ok and what == "tall" then
             unit.climbUntil = getTimestampMs() + CLIMB_MS
             if unit.lift < CLEAR_LIFT then return nil, "wait" end
+        elseif ok and what == OPEN then
+            if unit.controlled and not unit.through then return nil end -- then you decide, see SG.openingNear
+            unit.climbUntil = nil
+            if unit.lift < THROUGH_LOW or unit.lift > THROUGH_HIGH then return nil, "wait" end
         elseif ok and what then
             if unit.controlled then return nil end -- then you decide about doors
-            openOnTheWay(unit, what, from)
+            openOnTheWay(unit, what, from, to)
             return nil, "wait"
         elseif not ok then
             if to:TreatAsSolidFloor() then return nil end
@@ -155,6 +190,37 @@ function SG.clearWay(x, y, z, tx, ty, unit)
         from = to
     end
     return from ~= nil
+end
+
+-- True when a machine at (x, y) can go straight through the middle of an opening on that side of its tile.
+function SG.inFront(x, y, dx, dy)
+    return math.abs((dx ~= 0 and y - math.floor(y) or x - math.floor(x)) - 0.5) <= MIDDLE
+end
+
+-- The nearest window or door on the edges of these tiles that a flying machine sees straight ahead: { from, to = tiles, state, kind }, see opening. Open ones first.
+function SG.openingNear(unit, squares)
+    local z, best, nearest = math.floor(unit.z), nil, math.huge
+    for _, square in ipairs(squares) do
+        for _, way in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+            local other = square:getZ() == z and SG.tile(square:getX() + way[1], square:getY() + way[2], z) or nil
+            for _, pair in ipairs(other and { { square, other }, { other, square } } or {}) do
+                local state, kind = opening(pair[1], pair[2])
+                local x, y = pair[1]:getX() + 0.5, pair[1]:getY() + 0.5
+                local far = SG.distance(unit.x, unit.y, x, y) + (state == OPEN and 0 or 100)
+                if state and far < nearest and far % 100 <= THROUGH_REACH and SG.clearWay(unit.x, unit.y, z, x, y, unit) then
+                    best, nearest = { from = pair[1], to = pair[2], state = state, kind = kind }, far
+                end
+            end
+        end
+    end
+    return best
+end
+
+-- You sent it through an open window or door: first in front of the middle, then through.
+function SG.sendThrough(unit, found)
+    local function middle(square) return { x = square:getX() + 0.5, y = square:getY() + 0.5 } end
+    unit.through = { middle(found.from), middle(found.to) }
+    SG.log("INFO", "fly_through", { "id", unit.id, "kind", unit.kind, "what", found.kind, "x", found.to:getX(), "y", found.to:getY(), "z", found.to:getZ() })
 end
 
 -- A small heap: the open tile with the lowest cost is always on top.
@@ -203,10 +269,13 @@ function SG.findWay(x, y, z, tx, ty, unit, near, touch)
             local from = SG.tile(node.x, node.y, z)
             local there = math.max(math.abs(node.x - goalX), math.abs(node.y - goalY)) <= (touch and 1 or near or 0)
             if there and (not touch or SG.canTouch(from, touch)) then
-                local way = {}
+                local way, first = {}, nil
                 while node.from do
                     table.insert(way, 1, { x = node.x + 0.5, y = node.y + 0.5, z = z })
-                    node = node.from
+                    first, node = node, node.from
+                end
+                if first and first.open and not SG.inFront(x, y, first.x - node.x, first.y - node.y) then
+                    table.insert(way, 1, { x = node.x + 0.5, y = node.y + 0.5, z = z })
                 end
                 return way
             end
@@ -215,10 +284,10 @@ function SG.findWay(x, y, z, tx, ty, unit, near, touch)
                 local next = nx .. "," .. ny
                 if not done[next] then
                     local ok, what = SG.canPass(from, SG.tile(nx, ny, z), unit)
-                    local walked = node.walked + ((d[1] ~= 0 and d[2] ~= 0) and 1.41 or 1) + (isDoor(what) and DOOR_COST or 0)
+                    local walked = node.walked + ((d[1] ~= 0 and d[2] ~= 0) and 1.41 or 1) + (isDoor(what) and what ~= OPEN and DOOR_COST or 0)
                     if ok and (not best[next] or walked < best[next]) then
                         best[next] = walked
-                        push(open, { x = nx, y = ny, walked = walked, from = node, cost = walked + SG.distance(nx, ny, goalX, goalY) })
+                        push(open, { x = nx, y = ny, walked = walked, from = node, open = what == OPEN, cost = walked + SG.distance(nx, ny, goalX, goalY) })
                     end
                 end
             end

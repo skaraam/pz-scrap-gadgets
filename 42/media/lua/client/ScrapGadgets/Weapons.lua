@@ -24,6 +24,7 @@ function SG.ammoName(id) return SG.AMMO[id].name or SG.text("Ammo_" .. SG.AMMO[i
 SG.PAYLOADS = { "Base.PipeBomb", "Base.Aerosolbomb", "Base.Molotov" }
 
 local RANGE, RAIL_RANGE, FIRE_MS, SCAN_MS, COUNT_MS = 10, 16, 700, 250, 500
+local PISTOL = 1.2 -- the damage of a shot with a normal kick
 local HAND_FIRE_MS = 350 -- you shoot faster than a machine by itself. The railgun is as slow as always.
 local ON_TARGET = 9 -- the barrel must point this close to the target, in degrees
 local CLOSE = 3 -- a zombie this near is a danger, even when it hasn't noticed anyone
@@ -36,6 +37,8 @@ function SG.rangeOf(unit) return unit.data.railgun and RAIL_RANGE or RANGE end
 
 -- The ammo it fires next and how many it has, or nil and 0. It stays with one kind until that is empty. A railgun fires only scrap bullets.
 -- Counting takes time, so it is done twice a second.
+local FIRST = { [SCRAP] = true, ["Base.Bullets9mm"] = true } -- what an endless supply is made of when nothing is in the storage
+function SG.infiniteAmmo(unit, id) return SG.infinite(unit, id == SCRAP and "scrap" or "ammo") end
 function SG.ammoOf(unit)
     local now = getTimestampMs()
     if now < (unit.countAt or 0) then return unit.ammoKind, unit.ammoCount end
@@ -44,6 +47,7 @@ function SG.ammoOf(unit)
     for id, ammo in pairs(SG.AMMO) do
         if id == SCRAP or not unit.data.railgun then
             local n = SG.countStored(unit, id) + (ammo.box and SG.countStored(unit, ammo.box) * ammo.holds or 0)
+            if n == 0 and FIRST[id] and SG.infiniteAmmo(unit, id) then n = 1 end
             if n > 0 and (not kind or id == unit.data.lastAmmo or (kind ~= unit.data.lastAmmo and id < kind)) then kind, count = id, n end
         end
     end
@@ -56,6 +60,10 @@ function SG.recount(unit) unit.countAt = 0 end
 
 -- Takes one round out of the storage. It opens a closed box by itself.
 local function feed(player, unit, id)
+    if SG.infiniteAmmo(unit, id) then
+        unit.data.lastAmmo = id
+        return true
+    end
     local ammo = SG.AMMO[id]
     local round = SG.takeStored(unit, id)
     if not round and ammo.box and SG.takeStored(unit, ammo.box) then
@@ -103,10 +111,62 @@ local function bodyInTheWay(player, unit, x, y)
     return off < BODY_WIDTH and along > 0.3 and along < far + 0.5
 end
 
+-- The windows on the way between two tiles of one floor, by the same way as the game's own line of sight.
+local function windowsOn(x0, y0, x1, y1, z)
+    local found, steps, last = {}, math.max(math.abs(x1 - x0), math.abs(y1 - y0)), SG.tile(x0, y0, z)
+    local function look(a, b)
+        local window = a and b and a:getWindowTo(b)
+        if window then table.insert(found, window) end
+    end
+    for i = 1, steps do
+        local next = SG.tile(math.floor(x0 + 0.5 + (x1 - x0) * i / steps), math.floor(y0 + 0.5 + (y1 - y0) * i / steps), z)
+        if last and next then
+            local ax, ay, bx, by = last:getX(), last:getY(), next:getX(), next:getY()
+            if ax == bx or ay == by then
+                look(last, next)
+            else -- around both sides of the corner
+                local one, two = SG.tile(ax, by, z), SG.tile(bx, ay, z)
+                look(last, one) look(one, next) look(last, two) look(two, next)
+            end
+        end
+        last = next
+    end
+    return found
+end
+
+-- More than two planks, or metal. Bullets pass between fewer planks and through bars, like your own.
+local function covered(window)
+    local one, two = window:getBarricadeOnSameSquare(), window:getBarricadeOnOppositeSquare()
+    return (one ~= nil and one:isBlockVision()) or (two ~= nil and two:isBlockVision())
+end
+
+-- Whether a shot gets to a place, and the windows it goes through. The same rules as for your own shots: glass doesn't stop it, closed curtains and doors do.
 function SG.clearShot(unit, x, y, z)
-    local result = LosUtil.lineClear(getCell(), math.floor(unit.x), math.floor(unit.y), math.floor(unit.z), math.floor(x), math.floor(y), math.floor(z), false)
-    local text = tostring(result)
-    return text == "Clear" or text == "ClearThroughOpenDoor"
+    local x0, y0, z0, x1, y1 = math.floor(unit.x), math.floor(unit.y), math.floor(unit.z), math.floor(x), math.floor(y)
+    local result = tostring(LosUtil.lineClear(getCell(), x0, y0, z0, x1, y1, math.floor(z), false))
+    if result == "Clear" or result == "ClearThroughOpenDoor" then return true, {} end
+    if result ~= "ClearThroughWindow" or math.floor(z) ~= z0 then return false, {} end
+    local windows = windowsOn(x0, y0, x1, y1, z0)
+    for _, window in ipairs(windows) do
+        if covered(window) then return false, {} end
+    end
+    return #windows > 0, windows
+end
+
+-- A shot breaks the closed glass on its way. The pieces fall on the other side.
+local function breakGlass(unit, x, y)
+    local clear, windows = SG.clearShot(unit, x, y, unit.z)
+    local broken = 0
+    for _, window in ipairs(windows) do
+        if clear and not window:IsOpen() and not window:isDestroyed() then
+            local square = window:getSquare()
+            local beyond = window:isNorth() and unit.y >= square:getY() or not window:isNorth() and unit.x >= square:getX()
+            window:addBrokenGlass(beyond)
+            window:smashWindow()
+            broken = broken + 1
+        end
+    end
+    return broken
 end
 
 local function strike(player, zombie, damage)
@@ -150,7 +210,8 @@ function SG.fire(player, unit, x, y, zombie, byHand)
         SG.recount(unit)
         return SG.text("OutOfAmmo")
     end
-    unit.fireAt, unit.kick = now + (byHand and not rail and HAND_FIRE_MS or FIRE_MS), rail and 0.12 or 0.07
+    local wait = SG.recoil(unit, (rail and RAILGUN.damage or kind.damage) / PISTOL) -- a flying gun has to steady itself first
+    unit.fireAt, unit.kick = now + (byHand and not rail and HAND_FIRE_MS or FIRE_MS) + wait, rail and 0.12 or 0.07
     if rail then SG.useBattery(unit, RAILGUN.battery) elseif kind.gas then SG.useGas(unit, kind.gas) end
 
     local square, noise = SG.tile(unit.x, unit.y, unit.z), rail and RAILGUN.noise or kind.noise or NORMAL_NOISE
@@ -158,13 +219,13 @@ function SG.fire(player, unit, x, y, zombie, byHand)
     addSound(unit.item:getWorldItem(), math.floor(unit.x), math.floor(unit.y), math.floor(unit.z), noise, noise)
     getCell():addLamppost(IsoLightSource.new(math.floor(unit.x), math.floor(unit.y), math.floor(unit.z), rail and 0.3 or 1, rail and 0.7 or 0.8, rail and 1 or 0.4, 4, 3))
 
-    local hit, killed = false, false
+    local broken, hit, killed = breakGlass(unit, x, y), false, false
     if zombie then
         local far = SG.distance(unit.x, unit.y, zombie:getX(), zombie:getY())
         hit = ZombRand(100) < SG.hitChance(unit, far, byHand)
         if hit then killed = strike(player, zombie, (rail and RAILGUN.damage or kind.damage) * SG.setting("WeaponDamage") / 100) end
     end
-    SG.log("DEBUG", "shot", { "id", unit.id, "kind", unit.kind, "railgun", rail == true, "target", zombie ~= nil, "hit", hit, "killed", killed, "left", unit.ammoCount })
+    SG.log("DEBUG", "shot", { "id", unit.id, "kind", unit.kind, "railgun", rail == true, "target", zombie ~= nil, "hit", hit, "killed", killed, "glass", broken, "left", unit.ammoCount })
     return nil
 end
 
@@ -175,15 +236,15 @@ local function dangerous(player, unit, zombie, far)
     return math.floor(bz) == math.floor(zombie:getZ()) and SG.distance(zombie:getX(), zombie:getY(), bx, by) <= CLOSE
 end
 
--- Auto for weapons. Returns true while there is something to shoot at.
-function SG.guard(player, unit)
+-- Auto for weapons, and with all = true, Offense: every zombie it can hit. Returns true while there is something to shoot at.
+function SG.guard(player, unit, all)
     local now = getTimestampMs()
     if now >= (unit.scanAt or 0) then
         unit.scanAt, unit.target = now + SCAN_MS, nil
         local nearest = math.huge
         if not SG.gunTrouble(unit) then
             SG.eachZombie(unit.x, unit.y, unit.z, SG.rangeOf(unit), function(zombie, far)
-                if far < nearest and dangerous(player, unit, zombie, far) and SG.clearShot(unit, zombie:getX(), zombie:getY(), zombie:getZ())
+                if far < nearest and (all or dangerous(player, unit, zombie, far)) and SG.clearShot(unit, zombie:getX(), zombie:getY(), zombie:getZ())
                     and not bodyInTheWay(player, unit, zombie:getX(), zombie:getY()) then
                     nearest, unit.target = far, zombie
                 end

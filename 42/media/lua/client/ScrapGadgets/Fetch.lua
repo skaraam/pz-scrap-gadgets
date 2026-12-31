@@ -1,6 +1,7 @@
 -- Auto for haulers: finds what you asked for near you, on the ground and in containers, and loads it.
 require "ScrapGadgets/Storage"
 require "ScrapGadgets/Path"
+require "ScrapGadgets/Hands"
 local SG = ScrapGadgets
 
 local SEARCH_TILES, SCAN_MS, LOAD_MS, GIVE_UP_MS = 10, 2500, 500, 60000
@@ -191,15 +192,18 @@ function SG.fetch(player, unit, seconds)
         end
         return true
     end
-    if now < (unit.loadAt or 0) then return true end
-    unit.loadAt = now + LOAD_MS
-    if not take(player, unit, square) then unit.job, unit.lookAt = nil, 0 end
+    if unit.grabbing or now < (unit.loadAt or 0) then return true end
+    unit.loadAt, unit.grabbing = now + LOAD_MS, true
+    SG.reachFor(unit, square:getX() + 0.5, square:getY() + 0.5, wantedOn(unit, square) ~= nil, function()
+        unit.grabbing = nil
+        if unit.job == square and not (take(player, unit, square) and worthIt(unit, square)) then unit.job, unit.lookAt = nil, 0 end
+    end)
     return true
 end
 
--- Loads everything that lies on the ground within reach. Returns how many things, and whether something didn't fit.
-function SG.loadGround(player, unit)
-    local count, full, here = 0, false, SG.tile(unit.x, unit.y, unit.z)
+-- Calls fn(item, square) for everything on the ground within reach that it may load.
+local function eachNear(unit, fn)
+    local here = SG.tile(unit.x, unit.y, unit.z)
     for dx = -1, 1 do
         for dy = -1, 1 do
             local square = SG.tile(unit.x + dx, unit.y + dy, unit.z)
@@ -207,12 +211,28 @@ function SG.loadGround(player, unit)
                 local objects = square:getWorldObjects()
                 for i = objects:size() - 1, 0, -1 do
                     local item = objects:get(i):getItem()
-                    if item and not leave(item) then
-                        if load(player, unit, item) then count = count + 1 else full = true end
-                    end
+                    if item and not leave(item) then fn(item, square) end
                 end
             end
         end
     end
-    return count, full
+end
+
+-- Loads everything that lies on the ground within reach, and then calls done(count, full): how many things, and whether something didn't fit.
+-- Returns false when nothing lies there, and otherwise what done returns, if it happens right away.
+function SG.loadGround(player, unit, done)
+    local things, x, y, nearest = 0, nil, nil, math.huge
+    eachNear(unit, function(_, square)
+        local far = SG.distance(unit.x, unit.y, square:getX() + 0.5, square:getY() + 0.5)
+        things = things + 1
+        if far < nearest then x, y, nearest = square:getX() + 0.5, square:getY() + 0.5, far end
+    end)
+    if things == 0 then return false end
+    local line = SG.reachFor(unit, x, y, true, function()
+        local count, full = 0, false
+        eachNear(unit, function(item) if load(player, unit, item) then count = count + 1 else full = true end end)
+        return done(count, full)
+    end)
+    if things > 1 and unit.def.hands then SG.reachFor(unit, x, y, true, function() end) end -- with both hands
+    return line
 end

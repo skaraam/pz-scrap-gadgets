@@ -2,7 +2,7 @@
 ScrapGadgets = ScrapGadgets or {}
 local SG = ScrapGadgets
 
-SG.VERSION = "0.4.1"
+SG.VERSION = "0.5.0"
 SG.LEVEL_NAMES = { "TRACE", "DEBUG", "INFO", "WARN", "ERROR" }
 SG.LEVELS = { TRACE = 1, DEBUG = 2, INFO = 3, WARN = 4, ERROR = 5 }
 SG.logLevel = 3 -- INFO. Players change it in Options, Mods. See client/ScrapGadgets/Options.lua.

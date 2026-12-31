@@ -32,7 +32,7 @@ If you also have the mod from the Steam Workshop, the game uses that copy. Unsub
 | Sandbox settings | `42/media/sandbox-options.txt` |
 | Texts | `42/media/lua/shared/Translate` |
 | Models and textures | `42/media/models_X`, `42/media/textures` |
-| Poses | `42/media/AnimSets` |
+| Poses and their animations | `42/media/AnimSets`, `42/media/anims_X` |
 
 `mod.info` and the pictures for the mod list are in `42`.
 
@@ -44,7 +44,7 @@ A machine is one item on the ground. While it is switched on, that item is hidde
 |---|---|
 | `Machines.lua` | The table `SG.MACHINES`: speed, tank, modes, storage and size of each machine. Start here |
 | `Main.lua` | Runs all machines, once per frame |
-| `Brain.lua` | What a machine does by itself: Follow, Stay, Auto and coming back |
+| `Brain.lua` | What a machine does by itself: Follow, Stay, Auto, Offense and coming back |
 | `Control.lua`, `Body.lua` | Steering and riding, and the body that stays behind |
 | `Motion.lua`, `Path.lua` | Smooth movement, finding a way, and opening doors |
 | `Weapons.lua`, `Aim.lua` | Shooting, ammo and aiming by hand |
@@ -63,7 +63,7 @@ The mod writes to `Zomboid/console.txt` in your user folder. Each line looks lik
 ```
 
 - **Log level:** Options, Mods, Scrap Gadgets. The levels are TRACE, DEBUG, INFO, WARN and ERROR
-- **Test menu:** in the same place, off by default. Right-click the ground to place machines, give things and damage machines
+- **Test menu:** in the same place, off by default. Right-click the ground to place machines, give things and damage machines. Right-click a machine for infinite battery, gas, ammo and condition
 - In code that runs in every frame, ask `ScrapGadgets.logs("DEBUG")` before you build a message
 
 ## Use it in your mod

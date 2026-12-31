@@ -3,6 +3,7 @@ require "ScrapGadgets/Control"
 require "ScrapGadgets/Eyes"
 require "ScrapGadgets/Damage"
 require "ScrapGadgets/Draw"
+require "ScrapGadgets/Hands"
 local SG = ScrapGadgets
 
 local LONGEST = 1 -- seconds per update, for slow moments and fast forward
@@ -21,7 +22,7 @@ local function wear(player, unit, seconds)
     SG.eachZombie(unit.x, unit.y, unit.z, WRECK_REACH, function() count = count + 1 end)
     local damage = math.min(count, 5) * WRECK_PER_ZOMBIE * time * SG.setting("ZombieDamage") / 100
     if damage <= 0 then return end
-    unit.data.condition = unit.data.condition - damage
+    if not SG.infinite(unit, "condition") then unit.data.condition = unit.data.condition - damage end
     local now = getTimestampMs()
     if now >= (unit.clangAt or 0) then
         unit.clangAt = now + 1500
@@ -40,12 +41,18 @@ local function run(player, unit, index, seconds, now)
     unit.rolling = false
     if unit.controlled then busy = SG.drive(player, seconds) else busy = SG.think(player, unit, index, seconds) end
     if SG.units[unit.id] ~= unit then return end -- it blew up
-    if not unit.rolling then SG.coast(unit, seconds) end
+    local handy = SG.moveHands(unit, seconds) -- it turned or moved to reach something
+    if not unit.rolling and not handy then SG.coast(unit, seconds) end
     local pushed = SG.spread(player, unit, seconds)
     SG.closeBehind(player, unit)
     SG.power(unit, seconds, busy, now)
     SG.camera(player, unit)
     SG.animate(unit, seconds)
+    if unit.def.ride then
+        SG.lean(unit, seconds)
+        local session = unit.controlled and SG.session(player)
+        if session and session.riding then SG.pose(player, unit, seconds) end
+    end
     SG.showDamage(player, unit, seconds)
     unit.kick = math.max(0, (unit.kick or 0) - KICK_BACK * seconds)
     unit.stillFor = (pushed or SG.speedNow(unit) > 0) and 0 or (unit.stillFor or 0) + seconds

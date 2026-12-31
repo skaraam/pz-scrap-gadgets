@@ -5,6 +5,8 @@ require "ScrapGadgets/Brain"
 require "ScrapGadgets/Body"
 require "ScrapGadgets/Panel"
 require "ScrapGadgets/Aim"
+require "ScrapGadgets/Ride"
+require "ScrapGadgets/Pad"
 local SG = ScrapGadgets
 
 local MACHINE_REACH, BODY_REACH = 1.3, 2 -- tiles between a zombie and the machine, or your body
@@ -13,7 +15,7 @@ local REPORT_MS = 2000
 local AIMING_SPEED = 0.6
 local CHEST = 0.495 -- floors above the ground, the same height the game uses for aiming
 local BLUE = { 0.45, 0.8, 1 }
-local RIDING = "ScrapGadgetsRide" -- switches the riding pose on, see AnimSets/player/idle
+local CLICK_MS, MENU_FRAMES = 500, 2 -- how short a click is, as in the game, and how long the game has to open its menu
 
 local sessions = {} -- by player number, only while controlling or riding
 
@@ -92,16 +94,17 @@ local function wakeUp(session)
     session.calmed = {}
 end
 
--- Which way the movement keys point, in the world. Up on the screen is north-west.
+-- Which way the left stick or the movement keys point, in the world, and how far from 0 to 1. Up on the screen is north-west.
 local function steering(player)
-    if player:getPlayerNum() ~= 0 then return 0, 0 end
+    local padX, padY, push = SG.padSteer(player)
+    if push > 0 or player:getPlayerNum() ~= 0 then return padX, padY, push end
     local core = getCore()
     local function down(name) return isKeyDown(core:getKey(name)) and 1 or 0 end
     local right, below = down("Right") - down("Left"), down("Backward") - down("Forward")
     local dx, dy = right + below, below - right
     local far = math.sqrt(dx * dx + dy * dy)
-    if far == 0 then return 0, 0 end
-    return dx / far, dy / far
+    if far == 0 then return 0, 0, 0 end
+    return dx / far, dy / far, 1
 end
 
 -- Returns nil when it worked, or why it didn't.
@@ -110,7 +113,7 @@ local function begin(player, unit, riding)
     if SG.isControlling(player) or SG.session(player) then return SG.text("AlreadyControl") end
     if player:getVehicle() then return SG.text("LeaveVehicle") end
     if player:isAsleep() then return SG.text("Asleep") end
-    if not SG.hasPower(unit) then return SG.text("NoPower") end
+    if not riding and not SG.hasPower(unit) then return SG.text("NoPower") end -- without power you can still kick a Strider
     local x, y, z = player:getX(), player:getY(), player:getZ()
     local far = SG.distance(x, y, unit.x, unit.y)
     if riding then
@@ -121,13 +124,13 @@ local function begin(player, unit, riding)
         if zombieWithin(x, y, z, BODY_REACH) then return SG.text("ZombieClose") end
     end
 
+    if getJoypadData(player:getPlayerNum()) then setJoypadFocus(player:getPlayerNum(), nil) end -- the bag may still have the controller
     ISTimedActionQueue.clear(player)
     unit.controlled, unit.data.goal, unit.way, unit.target, unit.lure, unit.job = true, nil, nil, nil, false, nil
     local session = { unit = unit, riding = riding, startedAt = getTimestampMs(), reportAt = 0, farthest = 0, calmed = {}, pressed = true, keyPressed = true } -- true: let go of the button first
     sessions[player:getPlayerNum()] = session
     if riding then
-        player:setBlockMovement(true)
-        player:setVariable(RIDING, true)
+        SG.mount(player, unit)
         SG.memory(player).riding = true
     else
         local home = { x = x, y = y, z = z }
@@ -152,16 +155,15 @@ function SG.stopControl(player, reason)
     if not home and not session and not memory.riding then return end
     sessions[player:getPlayerNum()] = nil
     memory.riding = nil
-    SG.hidePanel()
+    SG.hidePanel(player)
     SG.endAim(player:getPlayerNum())
     if session then
-        session.unit.controlled = nil
+        session.unit.controlled, session.unit.through = nil, nil
         wakeUp(session)
         if session.arrow then getWorldMarkers():removeHomingPoint(session.arrow) end
     end
     if not home then
-        player:setBlockMovement(false)
-        player:setVariable(RIDING, false)
+        SG.dismount(player, session and session.unit)
         SG.log("INFO", "ride_ended", { "reason", reason })
         return
     end
@@ -179,11 +181,11 @@ end
 local function trouble(player, session, home, away)
     local unit = session.unit
     if SG.units[unit.id] ~= unit then return "machine_gone", SG.text("MachineGone") end
-    if not SG.hasPower(unit) then return "no_power", SG.text("RanOut") end
     if session.riding then
         if player:isKnockedDown() then return "knocked_down" end
         return nil
     end
+    if not SG.hasPower(unit) then return "no_power", SG.text("RanOut") end
     if not unit.def.flies and zombieWithin(unit.x, unit.y, unit.z, MACHINE_REACH) then return "machine_attacked", SG.text("MachineAttacked") end
     if zombieWithin(home.x, home.y, home.z, BODY_REACH) then return "body_in_danger", SG.text("BodyInDanger") end
     if away > SG.setting("SignalRange") then return "signal_lost", SG.text("SignalLost") end
@@ -212,7 +214,7 @@ local function blowUp(player, session)
     SG.detonate(player, session.unit, "trigger")
 end
 
--- You look with the mouse: the camera or turret turns there, and your sight with it. On a Strider you look ahead, and around with the right mouse button.
+-- You look with the mouse or the right stick: the camera or turret turns there, and your sight with it. On a Strider you look ahead, and around with the right mouse button or the stick.
 local function look(player, session, x, y, held, seconds)
     local unit = session.unit
     local wanted = SG.headingTo(x - unit.x, y - unit.y)
@@ -223,18 +225,18 @@ local function look(player, session, x, y, held, seconds)
     player:setTargetAndCurrentDirection(dx, dy)
 end
 
--- A door, gate or garage door next to the machine: the one it looks at most.
+-- A door, gate or garage door next to the machine: the one it looks at most. Also returns on which side it is.
 local function doorAhead(unit)
-    local here, best, most = SG.tile(unit.x, unit.y, unit.z), nil, 0.3
+    local here, best, most, side = SG.tile(unit.x, unit.y, unit.z), nil, 0.3, { 0, 0 }
     local lookX, lookY = SG.wayOf(unit.aim)
     local x, y = unit.x - math.floor(unit.x) - 0.5, unit.y - math.floor(unit.y) - 0.5
     for _, way in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
         local next = SG.tile(unit.x + way[1], unit.y + way[2], unit.z)
         local door = next and here:getDoorTo(next)
         local fits = door and way[1] * lookX + way[2] * lookY + (way[1] * x + way[2] * y) or 0 -- also counts how close it is to that side
-        if fits > most then best, most = door, fits end
+        if fits > most then best, most, side = door, fits, way end
     end
-    return best
+    return best, side[1], side[2]
 end
 
 local function switchNear(unit)
@@ -244,7 +246,7 @@ local function switchNear(unit)
         if square and SG.canTouch(here, square) then
             for i = 0, square:getObjects():size() - 1 do
                 local object = square:getObjects():get(i)
-                if instanceof(object, "IsoLightSwitch") and object:canSwitchLight() then return object end
+                if instanceof(object, "IsoLightSwitch") and object:canSwitchLight() then return object, square end
             end
         end
     end
@@ -253,33 +255,54 @@ end
 
 -- The interact key: a door in front of it, or else what lies on the ground, or else a light switch. Returns what to say, or nil.
 function SG.interact(player, unit)
-    local door = not unit.def.flies and doorAhead(unit) or nil -- flying machines have nothing to push with
+    if SG.reaching(unit) then return nil end
+    local door, dx, dy = nil, 0, 0
+    if not unit.def.flies then door, dx, dy = doorAhead(unit) end -- flying machines are too light to push one
     if door then
         if door:isBarricaded() then return SG.text("Barricaded") end
         if not door:IsOpen() and (door:isLocked() or door:isLockedByKey()) and not player:getInventory():haveThisKeyId(door:getKeyId()) then return SG.text("Locked") end
         unit.openedDoor = nil
-        return not SG.useDoor(unit, door) and SG.text("Blocked") or nil
+        return SG.reachFor(unit, math.floor(unit.x) + 0.5 + dx / 2, math.floor(unit.y) + 0.5 + dy / 2, false, function() return not SG.useDoor(unit, door) and SG.text("Blocked") or nil end)
     end
-    local count, full = 0, false
-    if unit.def.haul then count, full = SG.loadGround(player, unit) end
-    if full then return SG.text("Full") end
-    if count > 0 then return count == 1 and SG.text("PickedOne") or SG.text("PickedMany", count) end
-    local switch = switchNear(unit)
+    if unit.def.haul then
+        local line = SG.loadGround(player, unit, function(count, full) return count + (full and 1 or 0) > 0 and (full and SG.text("Full") or count == 1 and SG.text("PickedOne") or SG.text("PickedMany", count)) or nil end)
+        if line ~= false then return line end
+    end
+    local switch, square = switchNear(unit)
     if switch then
-        switch:toggle()
-        SG.log("DEBUG", "light_switch", { "id", unit.id, "on", switch:isActivated() })
-        return nil
+        return SG.reachFor(unit, square:getX() + 0.5, square:getY() + 0.5, false, function()
+            switch:toggle()
+            SG.log("DEBUG", "light_switch", { "id", unit.id, "on", switch:isActivated() })
+        end)
     end
     return SG.text("NothingToUse")
 end
 
 local function useKey(player, session)
     local pressed = isKeyDown(getCore():getKey("Interact"))
-    if pressed and not session.keyPressed and not session.riding then
+    if pressed and not session.keyPressed and not session.riding and player:getPlayerNum() == 0 then
         local line = SG.interact(player, session.unit)
         if line then player:Say(line) end
     end
     session.keyPressed = pressed
+end
+
+-- The game takes a right click only when it begins and ends on the same thing. While you ride, the ground moves on under the mouse, so often it doesn't.
+-- Then this opens the same menu. clear = the mouse isn't over a window.
+local function menuClick(player, session, clear)
+    local down, now = isMouseButtonDown(1), getTimestampMs()
+    if down and not session.rightDown then session.clickAt = clear and now or nil end
+    if not down and session.rightDown and session.clickAt and now - session.clickAt < CLICK_MS then session.menuIn = MENU_FRAMES end
+    session.rightDown = down
+    if not session.menuIn then return end
+    session.menuIn = session.menuIn - 1
+    if session.menuIn > 0 then return end
+    session.menuIn = nil
+    local square = SG.tile(session.unit.x, session.unit.y, session.unit.z)
+    local ground = square and square:getFloor()
+    if not ground or getPlayerContextMenu(0):isVisible() then return end
+    SG.log("DEBUG", "menu_opened", { "id", session.unit.id, "kind", session.unit.kind })
+    ISContextManager.getInstance().createWorldMenu(0, ground, { ground }, getMouseX(), getMouseY())
 end
 
 -- One moment of a machine you control. Returns true when it was busy.
@@ -300,17 +323,30 @@ function SG.drive(player, seconds)
         player:Say(SG.text("SignalWeak"))
     end
 
-    local clear = not overWindow()
-    local held, trigger = isMouseButtonDown(1) and clear, isMouseButtonDown(0) and clear
-    local x, y = mousePoint(player, unit)
+    SG.holdPad(player, session)
+    local dx, dy, push = steering(player)
+    local pad, x, y, held, trigger = SG.usesPad(player), nil, nil, nil, nil
+    if pad then
+        x, y, held, trigger = SG.padLook(player, unit, dx, dy)
+    else
+        local clear = player:getPlayerNum() == 0 and not overWindow()
+        held, trigger = clear and isMouseButtonDown(1), clear and isMouseButtonDown(0)
+        x, y = mousePoint(player, unit)
+        if session.riding and player:getPlayerNum() == 0 then menuClick(player, session, clear) end
+    end
     if unit.def.turret and held then x, y = SG.aimPoint(player:getPlayerNum(), x, y) end
     look(player, session, x, y, held, seconds)
 
-    local busy, dx, dy = false, steering(player)
-    if dx ~= 0 or dy ~= 0 then
-        local speed = SG.speedOf(unit) * (unit.def.turret and held and AIMING_SPEED or 1) -- you walk slower while aiming, too
+    local busy = false
+    if session.riding then
+        busy = SG.ride(player, unit, dx, dy, seconds, push)
+        if dx ~= 0 or dy ~= 0 then ISTimedActionQueue.clear(player) end
+    elseif unit.through and dx == 0 and dy == 0 then
+        busy = SG.flyThrough(unit, seconds)
+    elseif dx ~= 0 or dy ~= 0 then
+        unit.through = nil -- you take over again
+        local speed = SG.speedOf(unit) * push * (unit.def.turret and held and AIMING_SPEED or 1) -- you walk slower while aiming, too
         busy = unit.def.speed > 0 and SG.steer(unit, dx, dy, speed, seconds, unit.aim) > 0
-        if session.riding and busy then ISTimedActionQueue.clear(player) end
     elseif unit.def.flies then
         SG.turn(unit, unit.aim, seconds)
     end
@@ -319,7 +355,7 @@ function SG.drive(player, seconds)
     if unit.def.flies then calm(player, session, unit) end
     carry(player, unit)
     if unit.def.turret then
-        if SG.aimTurret(player, unit, x, y, held, trigger, seconds) then busy = true end
+        if SG.aimTurret(player, unit, x, y, held, trigger, seconds, pad) then busy = true end
     elseif unit.def.bomb and trigger and not session.pressed then
         blowUp(player, session)
     end
